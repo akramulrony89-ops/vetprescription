@@ -51,6 +51,23 @@ h3{margin:4px 0 8px;font-size:16px}
 #aboutModal{display:none;position:fixed;inset:0;background:rgba(10,20,15,.55);z-index:85;overflow:auto}
 #aboutModal .sheet{background:#fff;max-width:420px;margin:60px auto;border-radius:12px;padding:20px 16px;text-align:center}
 .infolink{font-size:12px;color:#075e42;text-decoration:underline;cursor:pointer}
+.dosehint{margin-top:6px;background:#fff8e6;border:1px solid #f0d48a;border-radius:8px;padding:7px 9px;font-size:13px;color:#5c4a00}
+.dosehead{background:linear-gradient(135deg,#075e42,#0a7351);color:#fff;border-radius:10px;padding:12px;margin-bottom:10px}
+.dosehead h3{color:#fff;margin:0 0 4px}
+.dosehead .small{color:#cfe8dc}
+table.dosetbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+table.dosetbl th{padding:9px 8px;text-align:left;color:#fff;background:linear-gradient(135deg,#075e42,#0a7351);font-size:13px}
+table.dosetbl th:nth-child(2){background:linear-gradient(135deg,#b07604,#d99a16)}
+table.dosetbl th:nth-child(3){background:linear-gradient(135deg,#7a4a9e,#9b6bc4)}
+table.dosetbl td{border-bottom:1px solid #e3ece6;padding:8px;text-align:left;vertical-align:top;background:#fff}
+table.dosetbl tr:nth-child(even) td{background:#f4faf6}
+table.dosetbl tr.dsel td{background:#fff3d6}
+table.dosetbl td .dn{font-weight:700;color:#075e42}
+table.dosetbl td.dcell{font-weight:600;color:#14201a}
+.dosebtns{display:flex;gap:6px;margin-top:7px}
+.dosebtns button{flex:1;padding:6px 4px;font-size:12.5px;border-radius:7px;border:1px solid #c9d4cd;background:#e7efe9;color:#075e42;cursor:pointer}
+.dosebtns button.del{background:#fde3e1;border-color:#f2b8b5;color:#b3261e}
+.dosedetail{background:linear-gradient(135deg,#fff8e6,#fff3d6);border:1px solid #f0d48a;border-radius:10px;padding:11px;margin-bottom:10px;font-size:14px}
 #printSheet{background:#fff;max-width:760px;margin:0 auto}
 #printSheet[data-nohead="1"] .padhead{display:none}
 .pad{position:relative;padding:20px 18px;font-size:14px;color:#000;line-height:1.45}
@@ -124,6 +141,7 @@ details summary{font-size:13px;color:#075e42;padding:4px 0}
   <button data-tab="queue" class="on" onclick="go('queue')">Queue<span id="qBadge"></span></button>
   <button data-tab="rx" onclick="go('rx')">New Rx</button>
   <button data-tab="meds" onclick="go('meds')">Medicines</button>
+  <button data-tab="doses" onclick="go('doses')">💊 পার্সোনাল ট্যাব</button>
   <button data-tab="templates" onclick="go('templates')">Templates</button>
   <button data-tab="history" onclick="go('history')">History</button>
   <button data-tab="register" onclick="go('register')">📋 Register</button>
@@ -222,6 +240,25 @@ details summary{font-size:13px;color:#075e42;padding:4px 0}
     <div class="small" style="margin-top:6px">Tap ＋ on a medicine to add it to the current prescription draft.</div>
   </div>
   <div class="card"><div id="medList"></div></div>
+</section>
+
+<section class="page" id="page-doses">
+  <div class="dosehead">
+    <h3>💊 Medicine and their dose</h3>
+    <div class="small">আপনার নিজের ডোজ তালিকা (গরু ও ছাগল) — যোগ, এডিট, মুছে ফেলা যাবে, সব এই ফোনেই থাকবে। প্রেসক্রিপশনে ওষুধের নাম লিখলেই মিল থাকলে লাইনের নিচে ডোজ দেখাবে — শুধু দেখার জন্য, নিজে থেকে বসবে না।</div>
+  </div>
+  <div class="card">
+    <label style="margin-top:0">ড্রপডাউন থেকে ওষুধ বেছে নিন</label>
+    <select id="dSel" onchange="doseSel=this.value;renderDoses()"></select>
+    <div class="row" style="margin-top:4px">
+      <div><label>খুঁজুন (Search)</label><input id="dQ" placeholder="ওষুধের নাম…" oninput="doseQ=this.value;renderDoses()"></div>
+      <div style="flex:0 0 128px"><label>ফিল্টার</label><select id="dFilter" onchange="doseFilter=this.value;renderDoses()"><option value="">সব</option><option value="cattle">Cattle ডোজ আছে</option><option value="goat">Goat ডোজ আছে</option></select></div>
+    </div>
+    <div style="margin-top:10px"><button class="btn gold" onclick="doseEdit(-1)">＋ নতুন ওষুধ যোগ করুন</button></div>
+  </div>
+  <div id="doseDetail"></div>
+  <div id="doseForm"></div>
+  <div id="doseList"></div>
 </section>
 
 <section class="page" id="page-templates">
@@ -746,7 +783,7 @@ function saveDraft(){save(LSD,draft)}
 function go(tab){
   var btns=document.querySelectorAll('.tabs button');for(var i=0;i<btns.length;i++)btns[i].classList.toggle('on',btns[i].getAttribute('data-tab')===tab);
   var ps=document.querySelectorAll('section.page');for(var j=0;j<ps.length;j++)ps[j].classList.toggle('on',ps[j].id==='page-'+tab);
-  if(tab==='queue')renderQueue(); if(tab==='history')renderHistory(); if(tab==='register')renderRegister(); if(tab==='followups')renderFollow(); if(tab==='meds')renderMeds(); if(tab==='profile')fillProfile();
+  if(tab==='queue')renderQueue(); if(tab==='history')renderHistory(); if(tab==='register')renderRegister(); if(tab==='followups')renderFollow(); if(tab==='meds')renderMeds(); if(tab==='doses')renderDoses(); if(tab==='profile')fillProfile();
   window.scrollTo(0,0);
 }
 function updateBadges(){
@@ -815,6 +852,7 @@ function renderLines(){
   draft.lines.forEach(function(L,i){
     h+='<div class="linebox"><div class="row"><div><label style="margin-top:0">'+(i+1)+'. ওষুধের নাম (Medicine name)</label><input class="mednamein" value="'+esc(L.name)+'" autocomplete="off" placeholder="Type 2+ letters — suggestions appear" oninput="setLineName('+i+',this)" onfocus="acType(this,\'line\','+i+')" onblur="acBlur()">'+(L.generic?'<div class="small" style="margin-top:2px">'+esc(L.generic)+'</div>':'')+'</div>'
       +'<div style="flex:0 0 36px"><button class="btn sm red" onclick="delLine('+i+')">✕</button></div></div>'
+      +doseHintHtml(L.name)
       +'<div class="row"><div><label>পরিমাণ (Dose)</label><input value="'+esc(L.dose)+'" oninput="setLine('+i+',\'dose\',this.value)"></div>'
       +'<div><label>প্রয়োগের পথ (Route)</label><input list="routes" value="'+esc(L.route)+'" oninput="setLine('+i+',\'route\',this.value)"></div></div>'
       +'<div class="row"><div><label>দিনে কয়বার (Frequency)</label><input list="freqs" value="'+esc(L.frequency)+'" oninput="setLine('+i+',\'frequency\',this.value)"></div>'
@@ -1007,6 +1045,127 @@ function lineInfo(i){
   if(idx<0)for(var k=0;k<MEDS.length;k++){if(L.name.indexOf(MEDS[k].n)===0){idx=k;break}}
   if(idx<0){toast('No catalogue entry for this line');return}
   openMedInfo(idx);
+}
+
+/* ---------- ডোজ তালিকা (his own dose list, added v21) ---------- */
+/* Seed = verbatim from Ekramul's own "Medicine and their dose" list
+   (12 Dec 2026). Fully editable by him (add/edit/remove); his version
+   persists in localStorage and survives app updates. Reference only:
+   shown in the ডোজ তালিকা tab and as a hint on Rx lines.
+   NEVER auto-fills dose/quantity/any field. */
+var DOSE_SEED=[{"names": ["Powecef", "Trizonvet", "Acicef3", "Renacef", "eracef vet (popular)", "Topcef"], "cattle": "1 ml /15 kg", "goat": "1 ml/14 kg"}, {"names": ["SP vet"], "cattle": "1 ml/10 kg", "goat": ""}, {"names": ["Tifur vet"], "cattle": "1 ml/25 kg", "goat": ""}, {"names": ["Bronject vet"], "cattle": "1 ml,/45 kg", "goat": ""}, {"names": ["Marbo Ren vet"], "cattle": "2 ml/25 kg", "goat": ""}, {"names": ["Diadin vet", "Dimi vet"], "cattle": "15-30ml / 50kg", "goat": ""}, {"names": ["Renamox"], "cattle": "1 boli/40 kg TD", "goat": ""}, {"names": ["Fixin vet", "Fluchem", "Pif R vet", "Meglunix vet (popular)"], "cattle": "1 ml/20 kg", "goat": ""}, {"names": ["PK 5 Bolus", "Carbol vet (popular)", "100 mg-50 kg bwt", "500 mg-250-300 kg bwt"], "cattle": "1 ml/35 kg", "goat": ""}, {"names": ["Steron vet", "Dexamethasone plus", "Predexanol plus"], "cattle": "0.04 ml/kg", "goat": "0.5-1.5"}, {"names": ["Aminovit", "Aminovit plus (popular)", "Ferrovet plus"], "cattle": "1 ml/10 kg", "goat": ""}, {"names": ["Inj B50 vet", "Inj Vplex vet-10ml vaial"], "cattle": "LA:5-10ml\nSA : 1-2 ml", "goat": ""}, {"names": ["TMB bolus"], "cattle": "1 bolus/day", "goat": ""}, {"names": ["Asta vet", "Histanol", "Niravet"], "cattle": "1 ml/10 kg", "goat": ""}, {"names": ["inj Melvet plus"], "cattle": "1 ml/10-15 kg", "goat": ""}, {"names": ["Hepatovit", "Hepatonic"], "cattle": "LA: 50 ml\nSA: 5-10 ml", "goat": ""}, {"names": ["renasolAd3E", "acivitAd3E", "Vita ADE", "Eskavit ADE"], "cattle": "LA: 10 ml\nSA:5 ml", "goat": ""}, {"names": ["inj E vet Plus"], "cattle": "2 ml/10 kg", "goat": ""}, {"names": ["Rena sel E"], "cattle": "1 ml/10 kg", "goat": ""}, {"names": ["Xinc B"], "cattle": "LA :50-100ml\nSA: 10-30 ml", "goat": ""}, {"names": ["soluzinc", "zinc vet", "Zis vet", "Azinc vet"], "cattle": "LA :50-100 ml\nSA 25-30 ml", "goat": ""}, {"names": ["inj Thiavet"], "cattle": "Cattle: 5 ml/50 kg weekly 2 times\ncalf: 2.5 to 3.5 ml weekly 2 times\nGoat : 2 to 2.5 ml weekly two times", "goat": ""}, {"names": ["A mectin Plus", "A mectin AClmec 1%", "Vermic", "Ivertin plus (chemist)"], "cattle": "1 ml/20 kg", "goat": ""}, {"names": ["Vita D plus"], "cattle": "LA: 500 ml করে TD", "goat": ""}, {"names": ["Nutri Gold vet"], "cattle": "", "goat": ""}, {"names": ["Oracal vet (100, 250, 500, 1 l, 3 l, 5l)"], "cattle": "Cattle : 100 ml/ daily\nCalves: 20 ml/ daily\nSheep and Goat: 20 ml", "goat": ""}];
+var DLDKEY='vrx_dose_list_v1';
+var DOSE_LIST=(function(){
+  try{var v=JSON.parse(localStorage.getItem(DLDKEY)||'null');
+    if(v&&v.length!==undefined&&v.length>=0&&Array.isArray(v))return v;}catch(e){}
+  return JSON.parse(JSON.stringify(DOSE_SEED));
+})();
+function saveDoseList(){try{localStorage.setItem(DLDKEY,JSON.stringify(DOSE_LIST))}catch(e){}}
+var doseQ='',doseFilter='',doseSel='',doseEditIdx=null;
+function doseNorm(s){return String(s||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[^a-z0-9\u0980-\u09ff]+/g,'')}
+function doseAlts(row){
+  var out=[];
+  (row.names||[]).forEach(function(n){
+    var a=doseNorm(n); if(a.length>=4)out.push(a);
+    var b=a.replace(/^inj/,''); if(b.length>=4&&b!==a)out.push(b);
+  });
+  return out;
+}
+function doseMatch(name){
+  var q=doseNorm(name); if(q.length<4)return null;
+  q=q.replace(/^inj/,'');
+  for(var i=0;i<DOSE_LIST.length;i++){
+    var alts=doseAlts(DOSE_LIST[i]);
+    for(var j=0;j<alts.length;j++){
+      if(q===alts[j]||q.indexOf(alts[j])===0||alts[j].indexOf(q)===0)return DOSE_LIST[i];
+    }
+  }
+  return null;
+}
+function doseHintHtml(name){
+  var r=doseMatch(name); if(!r)return '';
+  var parts=[];
+  if(r.cattle)parts.push('<b>Cattle:</b> '+esc(r.cattle).replace(/\n/g,'<br>'));
+  if(r.goat)parts.push('<b>Goat:</b> '+esc(r.goat).replace(/\n/g,'<br>'));
+  if(!parts.length)return '';
+  return '<div class="dosehint">💊 আপনার ডোজ তালিকা — '+parts.join(' &nbsp;•&nbsp; ')+'</div>';
+}
+function doseEdit(i){
+  doseEditIdx=i;
+  var r=(i>=0&&DOSE_LIST[i])?DOSE_LIST[i]:{names:[],cattle:'',goat:''};
+  var h='<div class="card"><h3>'+(i>=0?'✎ এডিট করুন':'＋ নতুন ওষুধ যোগ করুন')+'</h3>'
+    +'<label>ওষুধের নাম (প্রতি লাইনে একটি করে নাম / বিকল্প নাম)</label>'
+    +'<textarea id="deNames" placeholder="যেমন:&#10;Brand vet&#10;Other vet (popular)">'+esc((r.names||[]).join('\n'))+'</textarea>'
+    +'<label>Cattle ডোজ</label><textarea id="deCattle" placeholder="যেমন: 1 ml/10 kg">'+esc(r.cattle||'')+'</textarea>'
+    +'<label>Goat ডোজ</label><textarea id="deGoat" placeholder="যেমন: 1 ml/10 kg">'+esc(r.goat||'')+'</textarea>'
+    +'<div class="row" style="margin-top:10px"><div><button class="btn" onclick="doseSave()">💾 সেভ করুন</button></div>'
+    +'<div><button class="btn light" onclick="doseCancel()">বাতিল</button></div></div></div>';
+  document.getElementById('doseForm').innerHTML=h;
+  document.getElementById('doseForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function doseCancel(){doseEditIdx=null;document.getElementById('doseForm').innerHTML='';}
+function doseSave(){
+  var names=document.getElementById('deNames').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);
+  if(!names.length){toast('ওষুধের নাম লিখুন');return}
+  var row={names:names,
+    cattle:document.getElementById('deCattle').value.trim(),
+    goat:document.getElementById('deGoat').value.trim()};
+  if(doseEditIdx!==null&&doseEditIdx>=0&&DOSE_LIST[doseEditIdx])DOSE_LIST[doseEditIdx]=row;
+  else DOSE_LIST.push(row);
+  saveDoseList();doseCancel();renderDoses();renderLines();
+  toast('ডোজ তালিকা সেভ হয়েছে');
+}
+function doseRemove(i){
+  var r=DOSE_LIST[i];if(!r)return;
+  var nm=(r.names&&r.names[0])||'এই ওষুধ';
+  if(!confirm('“'+nm+'” ডোজ তালিকা থেকে মুছে ফেলবেন?'))return;
+  DOSE_LIST.splice(i,1);saveDoseList();
+  if(String(i)===String(doseSel))doseSel='';
+  doseCancel();renderDoses();renderLines();
+  toast('মুছে ফেলা হয়েছে: '+nm);
+}
+function renderDoses(){
+  var sel=document.getElementById('dSel');
+  if(sel){
+    var sh='<option value="">— ওষুধ বেছে নিন —</option>';
+    DOSE_LIST.forEach(function(r,i){
+      sh+='<option value="'+i+'"'+(String(i)===String(doseSel)?' selected':'')+'>'+esc((r.names||[]).join(' / '))+'</option>';
+    });
+    sel.innerHTML=sh;
+  }
+  var det=document.getElementById('doseDetail');
+  if(det){
+    var sr=(doseSel!==''&&DOSE_LIST[+doseSel])?DOSE_LIST[+doseSel]:null;
+    if(sr){
+      det.innerHTML='<div class="dosedetail"><b style="color:#075e42">💊 '+esc((sr.names||[]).join(' / '))+'</b>'
+        +'<div style="margin-top:5px"><b>Cattle:</b> '+(sr.cattle?esc(sr.cattle).replace(/\n/g,'<br>'):'—')
+        +' &nbsp;•&nbsp; <b>Goat:</b> '+(sr.goat?esc(sr.goat).replace(/\n/g,'<br>'):'—')+'</div></div>';
+    }else det.innerHTML='';
+  }
+  var q=(doseQ||'').trim().toLowerCase();
+  var idxs=[];
+  DOSE_LIST.forEach(function(r,i){
+    if(doseFilter==='cattle'&&!(r.cattle||'').trim())return;
+    if(doseFilter==='goat'&&!(r.goat||'').trim())return;
+    if(q&&(r.names||[]).join(' ').toLowerCase().indexOf(q)<0)return;
+    idxs.push(i);
+  });
+  var h='<div class="small" style="margin-bottom:6px">'+idxs.length+'টি ওষুধ (মোট '+DOSE_LIST.length+'টি)</div>';
+  if(!idxs.length)h+='<div class="card small">কোনো ওষুধ পাওয়া যায়নি।</div>';
+  else{
+    h+='<table class="dosetbl"><tr><th>name</th><th>Cattle</th><th>Goat</th></tr>';
+    idxs.forEach(function(i){
+      var r=DOSE_LIST[i];
+      h+='<tr'+(String(i)===String(doseSel)?' class="dsel"':'')+'><td>'
+        +(r.names||[]).map(function(n,k){return k===0?'<span class="dn">'+esc(n)+'</span>':esc(n)}).join('<br>')
+        +'<div class="dosebtns"><button onclick="doseEdit('+i+')">✎ এডিট</button>'
+        +'<button class="del" onclick="doseRemove('+i+')">🗑 মুছুন</button></div></td>'
+        +'<td class="dcell">'+esc(r.cattle||'').replace(/\n/g,'<br>')+'</td>'
+        +'<td class="dcell">'+esc(r.goat||'').replace(/\n/g,'<br>')+'</td></tr>';
+    });
+    h+='</table>';
+  }
+  document.getElementById('doseList').innerHTML=h;
 }
 /* ---------- Templates ---------- */
 function renderTemplates(){
