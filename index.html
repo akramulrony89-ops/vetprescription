@@ -310,6 +310,100 @@ dialog::backdrop,.shade{background:#092c2a77;backdrop-filter:blur(4px)}
 .rxFoot{justify-content:space-between;margin-top:12px;position:relative}.rxFoot>div{text-align:right;overflow-wrap:anywhere;min-width:0}
 .rxHint{background:#eef9f5;border:1px solid #bde3d8;color:#165f52;padding:12px;border-radius:14px;margin:10px 0;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
 .rxHint select,.rxHint button{max-width:100%;white-space:normal;margin-top:7px}.rxHint select{width:100%;white-space:nowrap;text-overflow:ellipsis}.hintValue{font-weight:650;margin:8px 0 3px}.rxHint button:disabled{opacity:.52}
+</style><style>#styleGallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(133px,1fr));gap:12px;margin-top:16px}
+#styleGallery button{display:block;position:relative;padding:12px 6px 9px;background:#f2f6f5;border-radius:14px;border:2px solid transparent;font-weight:650;font-size:13px;color:#274841}
+#styleGallery button[aria-pressed=true]{border-color:#078369;background:#e3f6ef}
+#styleGallery button[aria-pressed=true]:after{position:absolute;content:"✓";background:#076650;top:5px;right:6px;line-height:24px;width:24px;border-radius:50%;color:white}
+#styleGallery button:hover{transform:translateY(-2px);box-shadow:0 4px 14px #1843381a}
+#styleGallery svg{width:100px;max-width:100%;height:auto;display:block;margin:0 auto 9px;box-shadow:0 3px 9px #17333520;border-radius:3px}
+#styleRow{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;padding:9px 12px;flex-wrap:wrap;color:#143d35;margin-bottom:12px}
+#styleRow[hidden]{display:none}
+#styleRow select,#styleRow button{width:auto;padding:7px 11px;font-size:14px;border:1px solid #cde1db;border-radius:10px;background:#f4faf8;color:#164b41;font-weight:650;margin:0}
+#styleRow button:hover{background:#d8eee6}
+#styleRow button:disabled{color:#4b7067;cursor:default}
+#styleRow label{margin:0;font-size:13px}
+#printOverlay>.printTools{flex-wrap:wrap;justify-content:center;align-items:center}
+.printTools select{max-width:100%}
+@media(max-width:480px){#styleRow{gap:5px;padding:8px 4px}#styleRow label{display:none}#styleRow select,#styleRow button{font-size:13px;padding:7px}#styleGallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.pad[data-look]{color:#1f2e39;overflow-wrap:anywhere;print-color-adjust:exact;-webkit-print-color-adjust:exact;font-family:Arial,'Noto Sans Bengali',sans-serif}
+.pad[data-look] .headtext>div:first-child{font-size:1em!important;font-weight:500!important}
+.pad[data-look] .headtext>div:nth-child(2){font-size:1.6em!important;line-height:1.18;margin:3px 0;color:var(--inkRx)}
+.pad[data-look] .padhead hr{border:0!important;margin:0 0 8px!important}
+.pad[data-look] .headflex{padding:9px 8px}
+.pad[data-look] .padwm{opacity:.04}
+.pad[data-look] table.meta{table-layout:fixed;width:100%}
+.pad[data-look] .meta b,.pad[data-look] .dx b,.pad[data-look] .rxFoot b,.pad[data-look] .rxMark,.pad[data-look] .advice b,.pad[data-look] .follow b{color:var(--inkRx)}
+.pad[data-look] .rxMark{margin-top:6px!important;line-height:1.15}
+.pad[data-look] .rx th,.pad[data-look] .rx td{border:0;border-bottom:1px solid #cad5d9}
+.pad[data-look] .rx th{background:var(--tintRx);color:var(--inkRx);vertical-align:middle}
+.pad[data-look] .rx tr,.pad[data-look] .rxCard,.pad[data-look] .meta{break-inside:avoid}
+.pad[data-look] .rx td:first-child b{color:var(--inkRx)}
+.pad[data-look] .rx td span{font-size:.96em!important}
+.pad[data-look] .rxFoot{border-top:1px solid var(--lineRx);padding-top:6px}
+.pad[data-look] .advice{padding:6px 8px;background:var(--tintRx)}
+.pad[data-look] .profileCode{background:white}
+.pad[data-look] .rxCard{border:1px solid var(--lineRx);padding:7px 9px;margin-top:6px;background:white}
+.rxCard>strong{font-size:1.09em;color:var(--inkRx)}
+.rxCard>small{display:block;font-size:.93em;margin:3px 0}
+.rxFields{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.rxFields>div{flex:1 1 16%;min-width:54px;padding:4px}
+.rxFields b{display:block;font-size:.9em;color:var(--inkRx)}
+.pad[data-look="1"] .headflex{border-top:5px solid var(--inkRx);background:var(--tintRx);border-radius:0 0 18px 18px}
+.pad[data-look="1"] .meta+.meta,.pad[data-look="1"] .advice{border-left:3px solid var(--lineRx)}
+.pad[data-look="1"] .rx th,.pad[data-look="5"] .rx th,.pad[data-look="9"] .rx th{background:var(--inkRx);color:white}
+.pad[data-look="2"] .headflex,.pad[data-look="8"] .headflex{color:white;background:var(--inkRx)}
+.pad[data-look="2"] .headtext>div:nth-child(2),.pad[data-look="8"] .headtext>div:nth-child(2){color:white}
+.pad[data-look="2"] .padlogo,.pad[data-look="8"] .padlogo{background:white;border-radius:50%;padding:3px}
+.pad[data-look="2"] .headflex{border-bottom:4px solid var(--lineRx)}
+.pad[data-look="2"] .headtext,.pad[data-look="3"] .headtext,.pad[data-look="6"] .headtext,.pad[data-look="9"] .headtext{text-align:left}
+.pad[data-look="2"] .headtext,.pad[data-look="6"] .headtext,.pad[data-look="9"] .headtext{order:-1}
+.pad[data-look="2"] .rx tr:nth-child(odd) td,.pad[data-look="7"] .rx tr:nth-child(odd) td{background:var(--tintRx)}
+.pad[data-look="3"]{border-left:6px solid var(--inkRx)}
+.pad[data-look="3"] .headflex{border-bottom:1px solid var(--lineRx)}
+.pad[data-look="3"] .rxCard{border-radius:12px;border-left:4px solid var(--inkRx)}
+.pad[data-look="3"] .rxFields>div{background:var(--tintRx);border-radius:6px}
+.pad[data-look="4"]{border:3px double var(--lineRx)}
+.pad[data-look="4"] .headtext,.pad[data-look="4"] .rxFoot{font-family:Georgia,'Noto Sans Bengali',serif}
+.pad[data-look="4"] .headflex{border-bottom:3px double var(--lineRx)}
+.pad[data-look="4"] .rx th{background:white;border-block:1px solid var(--lineRx)}
+.pad[data-look="4"] .rxMark{text-align:center}
+.pad[data-look="4"] .advice{border:1px solid var(--lineRx);background:white}
+.pad[data-look="5"] .headflex{border-bottom:2px solid var(--inkRx);padding-inline:0}
+.pad[data-look="5"] .headtext{text-align:right;order:1}
+.pad[data-look="5"] .rx td{border:1px solid #a5adb5}
+.pad[data-look="5"] .padwm,.pad[data-look="6"] .padwm{display:none}
+.pad[data-look="5"] .advice{background:white;border-left:2px solid #333}
+.pad[data-look="6"] .headflex{border-top:7px solid var(--lineRx);border-bottom:1px solid var(--lineRx)}
+.pad[data-look="6"] .meta+.meta{background:var(--tintRx)}
+.pad[data-look="6"] .rxCard{border:0;border-top:2px solid var(--inkRx);padding-inline:0}
+.pad[data-look="6"] .rxFields>div{border-left:2px solid var(--lineRx)}
+.pad[data-look="6"] .rxFoot{flex-direction:row-reverse}
+.pad[data-look="6"] .rxFoot>div{text-align:left}
+.pad[data-look="7"] .headflex{border-radius:40px;background:var(--tintRx);border:1px solid var(--lineRx);padding-inline:12px}
+.pad[data-look="7"] .advice{border-radius:12px}
+.pad[data-look="7"] .rx th{border-bottom:2px solid var(--lineRx)}
+.pad[data-look="7"] .rxMark{border-bottom:1px dashed var(--lineRx)}
+.pad[data-look="8"] .headflex{border-radius:15px 15px 0 0}
+.pad[data-look="8"] .padhead hr{margin:0!important}
+.pad[data-look="8"] .meta:first-of-type{background:var(--tintRx);margin-top:0}
+.pad[data-look="8"] .rxCard{border-radius:0 15px 15px 0;border-width:0 0 0 4px;background:var(--tintRx)}
+.pad[data-look="8"] .rxFields{border-top:1px solid var(--lineRx)}
+.pad[data-look="8"] .advice{background:white;border-top:1px dashed var(--lineRx)}
+.pad[data-look="9"] .headflex{border-left:5px solid var(--lineRx);border-bottom:2px solid var(--inkRx)}
+.pad[data-look="9"] .meta+.meta{border-block:1px solid var(--lineRx)}
+.pad[data-look="9"] .dx{padding:5px;background:var(--tintRx)}
+.pad[data-look="9"] .rxFoot{border-top:3px double var(--inkRx)}
+.pad[data-look="10"] .headflex{border-block:2px solid var(--inkRx);background:var(--tintRx)}
+.pad[data-look="10"] .headtext{display:flex;flex-direction:column}
+.pad[data-look="10"] .headtext>div:nth-child(2){order:-1;font-family:Georgia,serif}
+.pad[data-look="10"] .rxCard{border:0;border-bottom:1px dashed var(--lineRx)}
+.pad[data-look="10"] .rxFields>div{flex:1 1 29%;border-top:1px solid var(--lineRx)}
+.pad[data-look="10"] .advice{border-inline-start:4px solid var(--inkRx)}
+@media print{#styleRow{display:none!important}.pad[data-look] .rx th{background:white!important;color:var(--inkRx)!important;border-block:1px solid var(--inkRx)}}
+#printSheet.ps-a5 .pad[data-look="10"] .rxFields>div,#printSheet.ps-half-letter .pad[data-look="10"] .rxFields>div{flex-basis:16%;padding:2px}
+.pad[data-look="10"] .rxCard{padding:4px 0;margin-top:2px}
+.pad[data-look="10"] .rxFoot{margin-top:6px;padding-top:3px}
+@media print{.pad[data-look="2"] .headflex,.pad[data-look="8"] .headflex{background:white;color:var(--inkRx);border-bottom:3px solid var(--inkRx)}.pad[data-look="2"] .headtext>div:nth-child(2),.pad[data-look="8"] .headtext>div:nth-child(2){color:var(--inkRx)}}
 </style></head>
 <body>
 <div id="appRoot">
@@ -467,7 +561,7 @@ dialog::backdrop,.shade{background:#092c2a77;backdrop-filter:blur(4px)}
     <div style="margin-top:8px"><button class="btn light" onclick="resetProfile()">Reset to default</button></div>
   </div>
   <div class="card">
-    <h3>Print size</h3>
+    <h3>Prescription styles</h3><p id="lookDefault" aria-live="polite"></p><p class="small">ছবিতে চাপলে স্টাইলটি ডিফল্ট হিসেবে সেভ হবে। প্রেসক্রিপশন প্রিভিউতে অন্য স্টাইলও দেখে নিতে পারবেন।</p><div id="styleGallery"></div></div><div class="card"><h3>Print size</h3>
     <div class="small">Paper size for printed prescriptions and the register. A5 is the standard doctor prescription pad size.</div>
     <label>Print / PDF paper size</label>
     <select id="psSelProfile" onchange="setPrintSize(this.value)">
@@ -480,7 +574,7 @@ dialog::backdrop,.shade{background:#092c2a77;backdrop-filter:blur(4px)}
 </div><!-- appRoot -->
 
 <div id="printOverlay">
-  <div class="noprint" style="display:flex;gap:8px;padding:10px;background:#075e42">
+  <div class="noprint printTools" style="display:flex;gap:8px;padding:10px;background:#075e42">
     <button class="btn sm light" onclick="closePrint()">← Back</button>
     <button class="btn sm gold" onclick="doPrint()">🖨 Print / Save PDF</button>
     <select id="psSelTop" onchange="setPrintSize(this.value)" title="Print size" style="width:auto;padding:7px;font-size:13px"><option value="a6">A6 — ছোট প্যাড</option><option value="a5">A5 — মাঝারি প্যাড (ডাক্তারি প্যাড)</option><option value="half-letter">Half Letter 5.5×8.5 in — ছোট-মাঝারি প্যাড</option><option value="b5">B5 — মাঝারি-বড় প্যাড</option><option value="a4">A4 — বড়</option><option value="letter">Letter</option><option value="legal">Legal</option></select>
@@ -488,7 +582,7 @@ dialog::backdrop,.shade{background:#092c2a77;backdrop-filter:blur(4px)}
     <label class="btn sm light" style="display:flex;align-items:center;gap:5px;cursor:pointer" title="Print header on/off"><input type="checkbox" id="phTglTop" onchange="setPrintHeader(this.checked)" style="margin:0"> প্রিন্ট হেডার</label>
     <button class="btn sm light" onclick="editCurrent()">✎ Edit</button>
   </div>
-  <div id="printSheet"><div id="printArea"></div></div>
+  <div class="noprint" id="styleRow" hidden><label for="lookSelect">Prescription style</label><button id="previousLook" aria-label="আগের স্টাইল">‹</button><select id="lookSelect" aria-label="Prescription style"></select><button id="nextLook" aria-label="পরের স্টাইল">›</button><button id="keepLook"></button></div><div id="printSheet"><div id="printArea"></div></div>
 </div>
 <div id="medModal"><div class="sheet" id="medModalBody"></div></div>
 <div id="aboutModal"><div class="sheet">
@@ -2957,7 +3051,7 @@ function printRegister(){
   }
   h+='</table></div>';
   currentPrintId=null;
-  document.getElementById('printArea').innerHTML=h;
+  document.getElementById('printArea').innerHTML=h;showPadStyles(false);
   document.getElementById('printOverlay').style.display='block';
   window.scrollTo(0,0);
 }
@@ -2980,8 +3074,8 @@ function openPrint(id){
     +'<tr><td colspan="3"><b>Animal:</b> '+esc(animal)+(bits.length?' &nbsp;|&nbsp; '+bits.join(' &nbsp;|&nbsp; '):'')+'</td></tr></table>';
   if(c.complaints)h+='<div style="margin-top:6px"><b>C/C:</b> <span style="white-space:pre-wrap">'+esc(c.complaints)+'</span></div>';
   if(c.findings)h+='<div><b>O/E:</b> <span style="white-space:pre-wrap">'+esc(c.findings)+'</span></div>';
-  if(c.diagnosis)h+='<div><b>Dx:</b> '+esc(c.diagnosis)+'</div>';
-  h+='<div style="font-size:22px;font-weight:700;margin-top:10px">\u211e</div>';
+  if(c.diagnosis)h+='<div class="dx"><b>Dx:</b> '+esc(c.diagnosis)+'</div>';
+  h+='<div class="rxMark" style="font-size:22px;font-weight:700;margin-top:10px">\u211e</div>';
   var BLANK='\u2026\u2026\u2026\u2026';
   function cellV(v){v=String(v||'').trim();return v?esc(bnNum(v)):BLANK}
   function cellDose(d){var t=String(d||'').trim().replace(/\bml\b/gi,'\u09ae\u09bf.\u09b2\u09bf.');return t?esc(bnNum(t)):BLANK}
@@ -2998,10 +3092,10 @@ function openPrint(id){
       +'<td>'+cellDur(L.duration)+'</td></tr>';
   });
   h+='</table>';
-  if(c.advice)h+='<div style="margin-top:12px"><b>Advice:</b><div style="white-space:pre-wrap">'+esc(c.advice)+'</div></div>';
-  if(c.followUp)h+='<div style="margin-top:8px"><b>Follow-up:</b> '+fmtDate(c.followUp)+'</div>';
+  if(c.advice)h+='<div class="advice" style="margin-top:12px"><b>Advice:</b><div style="white-space:pre-wrap">'+esc(c.advice)+'</div></div>';
+  if(c.followUp)h+='<div class="follow" style="margin-top:8px"><b>Follow-up:</b> '+fmtDate(c.followUp)+'</div>';
   h+='<div class="rxFoot">'+profileQR(author)+'<div>______________________<br><b>'+esc(author.vetName)+'</b><br>'+esc(author.designation)+'</div></div></div>';
-  document.getElementById('printArea').innerHTML=h;
+  document.getElementById('printArea').innerHTML=h;showPadStyles(true);
   document.getElementById('printOverlay').style.display='block';
   window.scrollTo(0,0);
 }
@@ -3031,6 +3125,7 @@ function buildSheetPdf(){
   wrap.appendChild(clone);document.body.appendChild(wrap);
   function done(){if(wrap.parentNode)wrap.parentNode.removeChild(wrap)}
   const foot=clone.querySelector('.rxFoot'),cut=foot?foot.getBoundingClientRect().top-clone.getBoundingClientRect().top:null;
+  const blocks=Array.from(clone.querySelectorAll('.rxCard,table.rx tr,.rxFoot,.advice')).map(el=>{const r=el.getBoundingClientRect(),top=clone.getBoundingClientRect().top;return [Math.floor((r.top-top)*2),Math.ceil((r.bottom-top)*2)]});
   return html2canvas(clone,{scale:2,backgroundColor:'#ffffff',logging:false}).then(function(canvas){
     done();
     var pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:[sz.w,sz.h],compress:true});
@@ -3040,6 +3135,7 @@ function buildSheetPdf(){
     for(var p=0,y=0;y<canvas.height;p++){
       var sliceH=Math.min(pageHpx,canvas.height-y);
       if(startQR>y&&startQR<y+sliceH&&y+sliceH<canvas.height)sliceH=startQR-y;
+      for(const [a,b] of blocks)if(a>y&&a<y+sliceH&&b>y+sliceH&&b-a<=pageHpx)sliceH=a-y;
       var c2=document.createElement('canvas');c2.width=canvas.width;c2.height=sliceH;
       c2.getContext('2d').drawImage(canvas,0,y,canvas.width,sliceH,0,0,canvas.width,sliceH);y+=sliceH;
       if(p>0)pdf.addPage([sz.w,sz.h],'portrait');
@@ -3791,5 +3887,102 @@ lookup=function(s=''){
  box.showModal();$('efTabs').scrollLeft=$('efAnimals').scrollLeft=0
  if(!animal)q.focus();else $('efAnimals').querySelector('[aria-pressed=true]').focus()
 }
+})()
+</script><script>;(()=>{
+const by=id=>document.getElementById(id),looks=[
+['Original','#075e42','#eef4f0','#777'],
+['Emerald','#065947','#e6f6ef','#169876'],
+['Midnight','#183155','#ebf1fa','#cc9a41'],
+['Iris','#583994','#f2edff','#9673cb'],
+['Heritage','#77314b','#fff6ea','#b4874e'],
+['Monochrome','#202528','#f1f3f4','#51575c'],
+['Terracotta','#913d26','#fff1e9','#df7951'],
+['Lagoon','#006579','#e1f6f9','#36a9b4'],
+['Evergreen','#234f43','#eef6e8','#76a363'],
+['Cobalt','#164790','#ebf2ff','#5488db'],
+['Mulberry','#732957','#fbedf5','#b36891']]
+const gallery=by('styleGallery'),sel=by('lookSelect'),key='vrx_default_pad_look_1',isCard=i=>[3,6,8,10].includes(i)
+let preferred=Number(load(key,0)),active=0
+if(!Number.isInteger(preferred)||!looks[preferred])preferred=0
+function mini(i){
+ const [title,c,t,l]=looks[i],dark=i===2||i===8,left=[2,3,6,9].includes(i),bg=dark?c:[1,7,10].includes(i)?t:'white',ink=dark?'white':c
+ const rect=(x,y,w,h,f,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>'
+ let s=rect(0,0,100,127,'white')+rect(6,6,88,23,bg,i===7?11:i===8?4:0)
+ if(i===4)s+='<rect x="3" y="3" width="94" height="121" fill="none" stroke="'+l+'"/>'
+ if([1,6,10].includes(i))s+=rect(6,5,88,3,i===6?l:c)
+ if([3,9].includes(i))s+=rect(3,5,3,i===3?117:24,l)
+ for(let x of (left&&i!==3?[74,85]:i===5?[9,20]:[9,84]))s+=rect(x,14,8,8,dark?'white':l,4)
+ let x=left?(i===3?21:10):i===5?43:28
+ s+=rect(x,12,44,4,ink,1)+rect(x+2,19,39,1.6,ink)+rect(x+6,23,29,1.3,ink)
+ s+=rect(6,29,88,i===2?2:1,l)+rect(7,35,32,2,c)+rect(66,35,27,2,c)+rect(7,40,86,6,t)+rect(10,42,35,1.4,'#708583')+rect(50,42,30,1.4,'#708583')
+ s+='<text x="8" y="55" font-size="8" fill="'+c+'">℞</text>'
+ if(isCard(i)){
+ for(let y of [58,76]){
+ s+=rect(7,y,86,16,i===8?t:'white',3)+rect(8,y,84,1,l)+rect(10,y+3,31,2.5,c)
+ for(let j=0;j<5;j++)s+=rect(10+16*j,y+8,14,6,t,1)+rect(11+16*j,y+10,9,1.6,c)
+ }
+ }else{
+ s+=rect(7,58,86,8,[1,5,9].includes(i)?c:t)
+ for(let j=0;j<4;j++){let y=66+6*j;s+=rect(7,y,86,.6,l);for(let x of [9,37,50,63,75,85])s+=rect(x,y+2,x===9?23:6,1.6,'#99a6ae')}
+ for(let x of [7,35,48,61,73,83,93])s+=rect(x,58,.55,32,l)
+ }
+ s+=rect(7,95,60,2,c)+rect(7,99,48,1.5,'#9daaaa')+rect(i===6?8:61,116,30,1.4,c)
+ for(let j=0;j<36;j++)if((j*17%31)>12)s+=rect((i===6?80:9)+j%6*2,107+Math.floor(j/6)*2,2,2,'#233')
+ return '<svg viewBox="0 0 100 127" aria-hidden="true">'+s+'</svg>'
+}
+function sync(){
+ Array.from(gallery.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===preferred))
+ by('lookDefault').textContent='ডিফল্ট · '+looks[preferred][0]
+ by('keepLook').disabled=active===preferred
+ by('keepLook').textContent=active===preferred?'✓ ডিফল্ট':'ডিফল্ট করুন'
+}
+function remember(i){
+ preferred=i
+ try{localStorage.setItem(key,JSON.stringify(i));toast(looks[i][0]+' • ডিফল্ট স্টাইল সেভ হয়েছে')}catch(e){toast('শুধু এই সেশনে প্রযোজ্য')}
+ sync()
+}
+looks.forEach(([title],i)=>{
+ const b=document.createElement('button');b.type='button';b.innerHTML=mini(i)+title
+ b.onclick=()=>remember(i);gallery.append(b)
+ sel.add(new Option((i?String(i).padStart(2,'0')+' · ':'')+title,i))
+})
+function apply(i){
+ const pad=by('printArea').querySelector('.pad')
+ if(!pad||!pad.querySelector('.rxFoot'))return
+ active=i;sel.value=String(i)
+ const table=pad.querySelector('table.rx')
+ pad.querySelector('.rxCards')?.remove()
+ table.style.display=''
+ delete pad.dataset.look
+ if(i){
+ const [,ink,tint,line]=looks[i]
+ pad.dataset.look=String(i)
+ for(let [key,val] of Object.entries({inkRx:ink,tintRx:tint,lineRx:line}))pad.style.setProperty('--'+key,val)
+ if(isCard(i)&&table.rows.length>1){
+ const cards=document.createElement('div');cards.className='rxCards'
+ const labels=Array.from(table.rows[0].cells,c=>c.textContent)
+ for(const row of Array.from(table.rows).slice(1)){
+ const item=document.createElement('div');item.className='rxCard'
+ const name=document.createElement('strong');name.textContent=row.cells[0].querySelector('b').textContent;item.append(name)
+ const note=row.cells[0].querySelector('i')
+ if(note){const small=document.createElement('small');small.textContent=note.textContent;item.append(small)}
+ const fields=document.createElement('div');fields.className='rxFields'
+ for(let j of [2,4,3,5,1]){
+ const field=document.createElement('div'),label=document.createElement('b')
+ label.textContent=labels[j];field.append(label,row.cells[j].textContent);fields.append(field)
+ }
+ item.append(fields);cards.append(item)
+ }
+ table.style.display='none';table.after(cards)
+ }
+ }
+ sync()
+}
+by('previousLook').onclick=()=>apply((active+10)%11)
+by('nextLook').onclick=()=>apply((active+1)%11)
+sel.onchange=()=>apply(+sel.value)
+by('keepLook').onclick=()=>remember(active)
+window.showPadStyles=on=>{by('styleRow').hidden=!on;if(on){apply(preferred);by('printOverlay').scrollTop=0}}
+sync()
 })()
 </script></body></html>
