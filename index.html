@@ -404,6 +404,102 @@ dialog::backdrop,.shade{background:#092c2a77;backdrop-filter:blur(4px)}
 .pad[data-look="10"] .rxCard{padding:4px 0;margin-top:2px}
 .pad[data-look="10"] .rxFoot{margin-top:6px;padding-top:3px}
 @media print{.pad[data-look="2"] .headflex,.pad[data-look="8"] .headflex{background:white;color:var(--inkRx);border-bottom:3px solid var(--inkRx)}.pad[data-look="2"] .headtext>div:nth-child(2),.pad[data-look="8"] .headtext>div:nth-child(2){color:var(--inkRx)}}
+</style><style>#styleGallery button[hidden]{display:none!important}
+#styleGallery button small{display:block;font-size:11px;font-weight:500;margin-top:4px;color:#50635e}
+#styleGallery button[aria-pressed=true]{box-shadow:0 0 0 2px #cbebe3}
+.worldFilters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px}
+.worldFilters input,.worldFilters select{flex:1 1 132px;width:auto;min-width:0;margin:0}
+#styleCount{font-size:13px;color:#487367}
+#lookSelect{max-width:55vw}
+.pad[data-family]{--rule:1px solid var(--lineRx);font-family:Arial,'Noto Sans Bengali',sans-serif}
+.pad[data-family] .headtext{display:flex;flex-direction:column}
+.pad[data-family] .headtext>div:nth-child(2){order:-1;letter-spacing:-.2px}
+.pad[data-family] .headtext>div:first-child{font-size:.93em!important}
+.pad[data-family] .padwm{opacity:.025}
+.pad[data-family] .rxMark{display:flex;align-items:center;gap:9px;line-height:1;break-after:avoid}
+.worldCap{font:700 10px Arial,sans-serif;letter-spacing:1.5px}
+.pad[data-family] .meta td{overflow-wrap:anywhere}
+.pad[data-family] .headtext,.worldName,.pad[data-family] .rxFields>div,.pad[data-family] .rxFoot>div{min-width:0;overflow-wrap:anywhere}
+.pad[data-family] .rxFoot{border-top:var(--rule);padding-top:4px}
+.pad[data-family] .dx{color:var(--inkRx);padding:3px 0;font-weight:600}
+.pad[data-family] .advice{padding:5px 8px;border-left:3px solid var(--lineRx)}
+.pad[data-family] .rxCard{border:none;padding:6px 0;margin-top:4px}
+.pad[data-family] .rxCard small{font-size:.94em;display:block;margin-top:3px;line-height:1.35}
+.worldName strong{font-size:1.07em;color:var(--inkRx)}
+.pad[data-variant="0"] .headflex{background:var(--tintRx);border-left:5px solid var(--inkRx)}
+.pad[data-variant="0"] .headtext{order:-1;text-align:left}
+.pad[data-variant="0"] .meta:first-of-type{border-bottom:var(--rule)}
+.pad[data-variant="0"] .meta+.meta b{display:block;font-size:.92em}
+.pad[data-variant="0"] .meta+.meta tr+tr b{display:inline}
+.pad[data-variant="0"] .rxFoot{border-top:3px double var(--inkRx)}
+.pad[data-variant="1"] .headflex{border-top:4px solid var(--inkRx);border-bottom:var(--rule)}
+.pad[data-variant="1"] .headtext>div:nth-child(2){font-family:Georgia,serif}
+.pad[data-variant="1"] .meta:first-of-type{background:var(--tintRx)}
+.pad[data-variant="1"] .meta+.meta{border-bottom:1px dotted var(--lineRx)}
+.pad[data-variant="1"] .advice{border:none;background:white;border-block:var(--rule)}
+.pad[data-variant="1"] .rxMark{justify-content:center}
+.pad[data-variant="2"] .headflex{border-radius:12px;background:var(--tintRx);border:var(--rule)}
+.pad[data-variant="2"] .headtext{order:2;text-align:right}
+.pad[data-variant="2"] .meta+.meta td{border:var(--rule)}
+.pad[data-variant="2"] .advice{border:0;border-radius:10px}
+.pad[data-variant="2"] .rxFoot{flex-direction:row-reverse}
+.pad[data-variant="2"] .rxFoot>div{text-align:left}
+.pad[data-variant="3"] .headflex{border-bottom:4px solid var(--inkRx)}
+.pad[data-variant="3"] .headtext{text-align:left;border-left:2px solid var(--lineRx);padding-left:8px}
+.pad[data-variant="3"] .meta+.meta{background:var(--tintRx)}
+.pad[data-variant="3"] .meta+.meta tr+tr td{border-top:var(--rule)}
+.pad[data-variant="3"] .advice{background:white;border-left:4px solid var(--inkRx)}
+.pad[data-variant="3"] .rxMark{justify-content:space-between;border-bottom:var(--rule);padding-bottom:4px}
+.pad[data-look="11"] .rx th{border-bottom:2px solid var(--inkRx)}
+.pad[data-look="11"] .rx td:first-child{border-left:3px solid var(--lineRx)}
+.pad[data-look="12"] .rx td,.pad[data-look="12"] .rx th{border:var(--rule)}
+.pad[data-look="13"] .rx tr:nth-child(odd) td{background:var(--tintRx)}
+.pad[data-look="13"] .rx th{background:white;border-top:2px solid var(--inkRx);border-bottom:var(--rule)}
+.pad[data-look="14"] .rx td{border-bottom:1px dashed var(--lineRx)}
+.pad[data-look="14"] .rx th{color:var(--inkRx);background:white;border-bottom:2px solid var(--inkRx)}
+.pad[data-family="1"] .rxCard{display:flex;border-bottom:var(--rule);gap:8px}
+.pad[data-family="1"] .worldName{flex:0 0 35%;padding:7px;background:var(--tintRx);border-left:3px solid var(--inkRx)}
+.pad[data-family="1"] .rxFields{display:block;flex:1;min-width:0;margin:0}
+.pad[data-family="1"] .rxFields>div{display:flex;padding:2px;gap:6px}
+.pad[data-family="1"] .rxFields b{flex:0 0 44%;min-width:0}
+.pad[data-look="16"] .worldName{background:white;border-left:0;border-right:var(--rule)}
+.pad[data-look="17"] .worldName{border:0;border-radius:9px}
+.pad[data-look="18"] .rxCard{border-top:var(--rule);border-bottom:0}
+.pad[data-look="18"] .rxFields>div:nth-child(odd){background:var(--tintRx)}
+.pad[data-family="2"] .rxCard{border:var(--rule);border-radius:10px;padding:7px 9px}
+.pad[data-family="2"] .worldName{display:flex;justify-content:space-between;gap:6px;align-items:flex-start;background:var(--tintRx);padding:5px;border-radius:6px}
+.pad[data-family="2"] .worldName>div{font-size:.92em;text-align:right;flex:0 0 32%}
+.pad[data-family="2"] .worldName b{color:var(--inkRx);display:block}
+.pad[data-family="2"] .rxFields>div{flex:1 1 19%;border-left:2px solid var(--lineRx)}
+.pad[data-look="20"] .rxCard{border-radius:0;border-width:2px 0 1px}
+.pad[data-look="21"] .rxCard{background:var(--tintRx);border:0}
+.pad[data-look="21"] .rxFields>div{background:white;border:0;border-radius:4px}
+.pad[data-look="22"] .rxCard{border-left:5px solid var(--inkRx)}
+.pad[data-look="22"] .worldName{background:white;border-bottom:var(--rule)}
+.pad[data-family="3"] .rxCard{margin:0 0 0 12px;padding:8px 5px 8px 18px;border-left:2px solid var(--lineRx)}
+.pad[data-family="3"] .worldName{position:relative}
+.worldNo{display:inline-block;position:absolute;left:-31px;top:-2px;border:1px solid var(--inkRx);border-radius:50%;background:var(--tintRx);color:var(--inkRx);width:24px;line-height:22px;text-align:center;font-weight:bold}
+.pad[data-family="3"] .rxFields{gap:3px}
+.pad[data-family="3"] .rxFields>div{flex:1 1 28%;padding:2px 3px}
+.pad[data-family="3"] .rxFields b{display:inline;margin-right:4px}
+.pad[data-look="23"] .rxFields,.pad[data-look="25"] .rxFields{background:var(--tintRx);padding:3px}
+.pad[data-look="24"] .rxCard{border-bottom:1px dotted var(--lineRx)}
+.pad[data-look="25"] .worldNo{border-radius:6px}
+.pad[data-look="26"] .rxFields>div{border-top:var(--rule)}
+.pad[data-family="4"] .rxCard{border-bottom:var(--rule);padding:4px;margin:0}
+.pad[data-family="4"] .rxFields{display:block;margin:2px 0}
+.pad[data-family="4"] .rxFields>div,.pad[data-family="4"] .rxFields b{display:inline;padding:0;margin-right:5px}
+.pad[data-family="4"] .rxFields>div{margin-right:9px}
+.pad[data-family="4"] .worldName{float:left;margin-right:10px}
+.pad[data-family="4"] .rxCard:after{content:"";display:block;clear:both}
+.pad[data-look="27"] .rxCard:nth-child(even){background:var(--tintRx)}
+.pad[data-look="28"] .rxCard{border-bottom:1px dotted #555}
+.pad[data-look="29"] .rxCard{border:0;border-left:3px solid var(--lineRx);margin-top:5px;padding-left:8px}
+.pad[data-look="30"] .rxCard{border-bottom:1px dashed var(--inkRx)}
+.pad[data-family="4"] .headflex{padding-block:5px}
+.pad[data-family="4"] .advice{margin-top:6px!important}
+.pad[data-family] .rxFoot>div{max-width:62%}
+.pad[data-family] .padlogo{max-width:17%;object-fit:contain}
 </style></head>
 <body>
 <div id="appRoot">
@@ -561,7 +657,7 @@ dialog::backdrop,.shade{background:#092c2a77;backdrop-filter:blur(4px)}
     <div style="margin-top:8px"><button class="btn light" onclick="resetProfile()">Reset to default</button></div>
   </div>
   <div class="card">
-    <h3>Prescription styles</h3><p id="lookDefault" aria-live="polite"></p><p class="small">ছবিতে চাপলে স্টাইলটি ডিফল্ট হিসেবে সেভ হবে। প্রেসক্রিপশন প্রিভিউতে অন্য স্টাইলও দেখে নিতে পারবেন।</p><div id="styleGallery"></div></div><div class="card"><h3>Print size</h3>
+    <h3>Prescription styles</h3><p id="lookDefault" aria-live="polite"></p><p class="small">ছবিতে চাপলে স্টাইলটি ডিফল্ট হিসেবে সেভ হবে। প্রেসক্রিপশন প্রিভিউতে অন্য স্টাইলও দেখে নিতে পারবেন।</p><div class="worldFilters"><input type="search" id="styleSearch" placeholder="স্টাইলের নাম বা নম্বর" aria-label="Find a style"><select id="styleGroup" aria-label="Style category"><option value="all">সব স্টাইল</option><option value="new">নতুন ২০টি</option><option value="old">আগের ১১টি</option><option value="0">টেবিল</option><option value="1">দুই কলাম</option><option value="2">ওষুধের কার্ড</option><option value="3">ক্রমিক তালিকা</option><option value="4">কমপ্যাক্ট</option></select><button type="button" class="btn light sm" id="styleReset">Reset</button></div><div id="styleCount" aria-live="polite"></div><div id="styleGallery"></div></div><div class="card"><h3>Print size</h3>
     <div class="small">Paper size for printed prescriptions and the register. A5 is the standard doctor prescription pad size.</div>
     <label>Print / PDF paper size</label>
     <select id="psSelProfile" onchange="setPrintSize(this.value)">
@@ -3901,10 +3997,76 @@ const by=id=>document.getElementById(id),looks=[
 ['Evergreen','#234f43','#eef6e8','#76a363'],
 ['Cobalt','#164790','#ebf2ff','#5488db'],
 ['Mulberry','#732957','#fbedf5','#b36891']]
-const gallery=by('styleGallery'),sel=by('lookSelect'),key='vrx_default_pad_look_1',isCard=i=>[3,6,8,10].includes(i)
+looks.push(...[["Zurich", "#193d63", "#e9f3ff", "#538bc2"], ["Vienna", "#743439", "#fff2e9", "#b88661"], ["Oslo", "#155865", "#e6f5f7", "#548f95"], ["Berlin", "#222b36", "#f2f3f5", "#556575"], ["Boston", "#1d477d", "#e8f1fc", "#4d8baf"], ["Edinburgh", "#4d354a", "#f8eef5", "#956d86"], ["Helsinki", "#1c6761", "#e7f8f4", "#4b9d8b"], ["Tokyo", "#892b39", "#fff0ed", "#d26359"], ["Sydney", "#18526b", "#e2f5ff", "#3b8eb2"], ["Paris", "#5c367e", "#f4edfc", "#9874b8"], ["Singapore", "#146053", "#e4f6ed", "#57a589"], ["Lisbon", "#8a411e", "#fff0df", "#c98246"], ["Toronto", "#7d2039", "#fceef1", "#b04f69"], ["Kyoto", "#34533d", "#eff6e9", "#748a52"], ["Seoul", "#38468b", "#f0efff", "#7782cb"], ["Copenhagen", "#00556a", "#e4f6f8", "#468ba0"], ["Amsterdam", "#843c13", "#fff1e6", "#cb7946"], ["London", "#222222", "#f5f5f5", "#696969"], ["Geneva", "#215570", "#edf6f9", "#5f8b9a"], ["Melbourne", "#274369", "#eaf0fa", "#547399"]])
+const gallery=by('styleGallery'),sel=by('lookSelect'),key='vrx_default_pad_look_1',isCard=i=>i>=15||[3,6,8,10].includes(i)
 let preferred=Number(load(key,0)),active=0
 if(!Number.isInteger(preferred)||!looks[preferred])preferred=0
+const families=['টেবিল','দুই কলাম','ওষুধের কার্ড','ক্রমিক তালিকা','কমপ্যাক্ট']
+function family(i){return i<11?([3,6,8,10].includes(i)?2:0):Math.floor((i-11)/4)}
+function international(i){
+ const [,c,t,l]=looks[i],f=family(i),v=(i-11)%4
+ let s=''
+ function r(x,y,w,h,fill,round=0){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+round+'" fill="'+fill+'"/>'}
+ r(0,0,100,127,'white')
+ r(5,6,90,21,[t,'white',t,'white'][v],v===2?6:0)
+ if(v===0)r(5,6,3,21,c)
+ if(v===1){r(6,6,88,2,c);r(6,26,88,1,l)}
+ if(v===3){r(6,25,88,2,c);r(65,25,29,2,l)}
+ let x=[11,29,32,23][v]
+ r(x,11,42,4,c,1);r(x,17,38,1.5,l);r(x,21,30,1.3,c)
+ for(let a of [[72,83],[10,81],[10,20],[9,83]][v])r(a,13,8,8,l,4)
+ r(6,30,88,5,t);r(8,32,26,1.4,c);r(75,32,16,1.4,c)
+ for(let j=0;j<3;j++){r(7+j*30,38,19,1.6,c);r(7+j*30,41,25,1.2,'#abb8bd')}
+ r(6,46,88,1,l);r(6,49,9,4,c);r(18,50,27,2,l)
+ if(f===0){
+ r(6,56,88,6,t)
+ for(let j=0;j<4;j++){r(6,62+j*7,88,.7,l);for(let a of [8,37,49,61,73,85])r(a,65+j*7,a===8?23:7,1.6,a===8?c:'#7a858c')}
+ }else for(let y of [56,75]){
+ if(f===1){r(6,y,31,16,t);r(8,y+3,25,2,c);r(8,y+8,19,1.6,l);for(let j=0;j<3;j++){r(40,y+2+j*5,18,2,c);r(62,y+2+j*5,28,2,'#abb8bd')}}
+ if(f===2){r(6,y,88,16,t,3);r(9,y+2,33,2.5,c);r(75,y+2,15,2,c);for(let j=0;j<4;j++){r(9+21*j,y+7,18,6,'white',1);r(10+21*j,y+9,12,1.6,l)}}
+ if(f===3){r(9,y,1,18,l);r(6,y,7,7,c,3);r(17,y+1,37,2.6,c);r(17,y+6,68,1.5,l);r(17,y+11,48,1.5,l)}
+ if(f===4)for(let a of [y,y+9]){r(6,a,88,.6,l);r(7,a+3,23,2,c);r(33,a+3,58,1.7,'#758885')}
+ }
+ r(6,95,88,8,t);r(8,98,53,2,c)
+ for(let j=0;j<36;j++)if((j*17%31)>12)r((v===2?80:8)+j%6*2,108+Math.floor(j/6)*2,2,2,'#243438')
+ r(v===2?8:63,116,28,1.3,c)
+ return '<svg viewBox="0 0 100 127" aria-hidden="true">'+s+'</svg>'
+}
+function setWorld(pad,i){
+ const f=family(i),v=(i-11)%4
+ pad.dataset.family=f;pad.dataset.variant=v
+ const mark=pad.querySelector('.rxMark')
+ const caption=document.createElement('span');caption.className='worldCap'
+ caption.textContent=['MEDICATIONS','TREATMENT PLAN','PRESCRIPTION','MEDICATION LIST','DIRECTIONS'][f]
+ mark.append(caption)
+ const cards=pad.querySelectorAll('.rxCard')
+ cards.forEach((card,n)=>{
+ const name=card.querySelector('strong'),note=card.querySelector('small'),fields=card.querySelector('.rxFields'),qty=fields.lastElementChild
+ const header=document.createElement('div');header.className='worldName'
+ card.prepend(header);header.append(name)
+ if(f===1&&note)header.append(note)
+ if(f===2)header.append(qty)
+ if(f===3){
+ const num=document.createElement('span');num.className='worldNo';num.textContent=bnNum(n+1)
+ name.textContent=name.textContent.replace(/^[০-৯0-9]+\.\s*/,'');header.prepend(num)
+ }
+ if(f===4&&note)card.append(note)
+ })
+}
+function filterGallery(){
+ const term=by('styleSearch').value.trim().toLowerCase().replace(/[০-৯]/g,ch=>'০১২৩৪৫৬৭৮৯'.indexOf(ch)),cat=by('styleGroup').value
+ let count=0
+ Array.from(gallery.children).forEach((b,i)=>{
+ const show=(cat==='all'||(cat==='new'?i>=11:cat==='old'?i<11:+cat===family(i)))&&[looks[i][0],String(i).padStart(2,'0'),families[family(i)]].join(' ').toLowerCase().includes(term)
+ b.hidden=!show;if(show)count++
+ })
+ by('styleCount').textContent=count?'দেখানো হচ্ছে '+count+' / '+looks.length:'মিল পাওয়া যায়নি। ফিল্টার বদলান।'
+}
+by('styleSearch').oninput=by('styleGroup').onchange=filterGallery
+by('styleReset').onclick=()=>{by('styleGroup').value='all';by('styleSearch').value='';filterGallery()}
+
 function mini(i){
+ if(i>=11)return international(i)
  const [title,c,t,l]=looks[i],dark=i===2||i===8,left=[2,3,6,9].includes(i),bg=dark?c:[1,7,10].includes(i)?t:'white',ink=dark?'white':c
  const rect=(x,y,w,h,f,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>'
  let s=rect(0,0,100,127,'white')+rect(6,6,88,23,bg,i===7?11:i===8?4:0)
@@ -3942,10 +4104,11 @@ function remember(i){
  sync()
 }
 looks.forEach(([title],i)=>{
- const b=document.createElement('button');b.type='button';b.innerHTML=mini(i)+title
+ const b=document.createElement('button');b.type='button';b.innerHTML=mini(i)+title+'<small>'+String(i).padStart(2,'0')+' · '+families[family(i)]+'</small>'
  b.onclick=()=>remember(i);gallery.append(b)
  sel.add(new Option((i?String(i).padStart(2,'0')+' · ':'')+title,i))
 })
+filterGallery()
 function apply(i){
  const pad=by('printArea').querySelector('.pad')
  if(!pad||!pad.querySelector('.rxFoot'))return
@@ -3953,6 +4116,7 @@ function apply(i){
  const table=pad.querySelector('table.rx')
  pad.querySelector('.rxCards')?.remove()
  table.style.display=''
+ delete pad.dataset.family;delete pad.dataset.variant;pad.querySelector('.worldCap')?.remove()
  delete pad.dataset.look
  if(i){
  const [,ink,tint,line]=looks[i]
@@ -3976,10 +4140,11 @@ function apply(i){
  table.style.display='none';table.after(cards)
  }
  }
+ if(i>=11)setWorld(pad,i)
  sync()
 }
-by('previousLook').onclick=()=>apply((active+10)%11)
-by('nextLook').onclick=()=>apply((active+1)%11)
+by('previousLook').onclick=()=>apply((active+looks.length-1)%looks.length)
+by('nextLook').onclick=()=>apply((active+1)%looks.length)
 sel.onchange=()=>apply(+sel.value)
 by('keepLook').onclick=()=>remember(active)
 window.showPadStyles=on=>{by('styleRow').hidden=!on;if(on){apply(preferred);by('printOverlay').scrollTop=0}}
