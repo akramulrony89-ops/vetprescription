@@ -4,266 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>VetRx • Google Drive সেটআপ</title>
+<meta name="referrer" content="no-referrer">
+<title>VetRx • সব ব্রাউজারে History</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f7f5;color:#143833;font:16px/1.6 system-ui,-apple-system,Roboto,'Noto Sans Bengali',sans-serif}
-main{max-width:620px;margin:0 auto;padding:24px 16px 56px}
+body{margin:0;background:#f2f7f5;color:#143833;font:17px/1.6 system-ui,-apple-system,Roboto,'Noto Sans Bengali',sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 16px 56px}
 h1{font-size:25px;line-height:1.3;margin:0 0 6px}p{margin:0 0 12px}
-ol{list-style:none;margin:20px 0 0;padding:0;counter-reset:n}
-li{counter-increment:n;background:#fff;border:1px solid #dfe9e6;border-radius:16px;padding:18px;margin-bottom:14px}
-li h2{font-size:18px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
-li h2::before{content:counter(n,bengali);flex:none;width:30px;height:30px;border-radius:50%;background:#08735c;color:#fff;font-size:16px;display:grid;place-items:center}
-ul{margin:0;padding-left:20px}ul li{all:unset;display:list-item;margin:0 0 7px}
-button,.go{display:block;width:100%;border:0;border-radius:12px;background:#08735c;color:#fff;font:600 16px/1.3 inherit;font-family:inherit;padding:14px;text-align:center;text-decoration:none;margin-top:12px;cursor:pointer}
-.light{background:#e3efea;color:#07604d}button[disabled]{opacity:.6}
-label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
-input,textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:12px;border:1px solid #b9cdc6;border-radius:10px;background:#fff;color:inherit}
-textarea{height:150px;font:12px/1.4 monospace;margin-top:12px}
+section{background:#fff;border:1px solid #dfe9e6;border-radius:16px;padding:18px;margin-top:14px}
+h2{font-size:19px;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+h2 i{flex:none;width:32px;height:32px;border-radius:50%;background:#08735c;color:#fff;font:700 17px/1 inherit;font-family:inherit;font-style:normal;display:grid;place-items:center}
+ul{margin:12px 0 0;padding-left:20px}li{margin-bottom:8px}
+button,.go{display:block;width:100%;border:0;border-radius:12px;background:#08735c;color:#fff;font:600 17px/1.3 inherit;font-family:inherit;font-weight:600;padding:15px;text-align:center;text-decoration:none;margin-top:14px;cursor:pointer}
+button[disabled]{opacity:.6}
+label{display:block;font-size:15px;font-weight:600;margin:14px 0 5px}
+input{width:100%;font:17px/1.4 inherit;font-family:inherit;padding:13px;border:1px solid #b9cdc6;border-radius:10px;background:#fff;color:inherit}
 :focus-visible{outline:3px solid #f0a92e;outline-offset:2px}
-b{color:#07604d}.tip{font-size:14px;color:#4b635c;margin:10px 0 0}
-.note{background:#fff4dd;color:#6a4700;border-radius:10px;padding:12px;margin-top:12px}
+b{color:#07604d}.tip{font-size:14px;color:#4b635c;margin:8px 0 0}
+.note{background:#fff4dd;color:#6a4700;border-radius:10px;padding:12px;margin-top:14px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
 <div id="work">
- <h1>Google Drive-এর সাথে যুক্ত করুন</h1>
- <p>একবারই করতে হবে। তারপর যেকোনো ব্রাউজারে শুধু পাসওয়ার্ড দিলেই পুরো History আসবে। কম্পিউটার থাকলে সেখানে করাই সহজ।</p>
- <div class="note" id="noCode" hidden>লিংকটা পুরো আসেনি। চ্যাটে দেওয়া সেটআপ লিংকটা সরাসরি চেপে খুলুন।</div>
- <ol>
-  <li><h2>কোড কপি করুন</h2>
-   <button type="button" id="copy">কোড কপি করুন</button><textarea id="code" readonly hidden aria-label="কোড"></textarea></li>
-  <li><h2>Google-এ পেস্ট করুন</h2>
-   <a class="go" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">Google Apps Script খুলুন ↗</a>
-   <ul style="margin-top:12px"><li>যে Gmail-এর Drive-এ রেকর্ড রাখতে চান, সেটা দিয়ে ঢুকুন।</li><li>ঘরের ভেতরের লেখা সব মুছে কোডটা পেস্ট করুন।</li><li>উপরের 💾 (Save) চাপুন।</li></ul>
-   <p class="tip">ফোনে পেজটা ঠিকমতো না এলে Chrome-এর ⋮ মেনু থেকে <b>Desktop site</b> চালু করুন।</p></li>
-  <li><h2>চালু করুন</h2>
-   <ul><li>উপরে ডানে <b>Deploy → New deployment</b></li><li>Select type-এর পাশে ⚙ চেপে <b>Web app</b></li><li>Execute as: <b>Me</b></li><li>Who has access: <b>Anyone</b></li><li><b>Deploy</b> চাপুন</li></ul></li>
-  <li><h2>অনুমতি দিন</h2>
-   <ul><li><b>Authorize access</b> চেপে নিজের Gmail বাছুন।</li><li>“Google hasn’t verified this app” এলে <b>Advanced → Go to … (unsafe)</b> চাপুন। কোডটা আপনার নিজের অ্যাকাউন্টে, তাই Google যাচাই করেনি বলে।</li><li>Google Sheets-এর অনুমতি চাইবে। <b>Allow</b> দিন।</li><li>শেষে <b>Web app</b>-এর নিচের URL-টা <b>Copy</b> করুন।</li></ul></li>
-  <li><h2>লিংক ও পাসওয়ার্ড দিন</h2>
-   <form id="form">
-    <label for="link">Web app URL</label><input id="link" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec">
-    <label for="p1">History-র নতুন পাসওয়ার্ড (কমপক্ষে ১০ অক্ষর)</label><input id="p1" type="password" autocomplete="new-password">
-    <label for="p2">পাসওয়ার্ড আবার লিখুন</label><input id="p2" type="password" autocomplete="new-password">
-    <p class="tip">Gmail-এর পাসওয়ার্ড দেবেন না। নতুন একটা ঠিক করে কোথাও লিখে রাখুন।</p>
-    <div class="note" id="msg" role="alert" hidden></div>
-    <button id="start">চালু করুন</button>
-   </form></li>
- </ol>
+ <h1>সব ব্রাউজারে History চালু করুন</h1>
+ <p>একবারই করতে হবে, ২টা ধাপ। তারপর যেকোনো ব্রাউজারে শুধু পাসওয়ার্ড দিলেই সব রেকর্ড আসবে।</p>
+ <section><h2><i>১</i>GitHub থেকে অনুমতি-কোড নিন</h2>
+  <a class="go" href="https://github.com/settings/tokens/new?description=VetRx%20History&scopes=gist&default_expires_at=none" target="_blank" rel="noopener noreferrer">GitHub খুলুন ↗</a>
+  <ul>
+   <li>লগইন চাইলে <b>Continue with Google</b>। ইমেইলে কোড পাঠালে সেটা দিন।</li>
+   <li><b>Expiration</b>-এর ঘরে <b>No expiration</b> বেছে নিন।</li>
+   <li>বাকি কিছু বদলাবেন না। একদম নিচে নেমে সবুজ <b>Generate token</b> চাপুন।</li>
+   <li><b>ghp_</b> দিয়ে শুরু হওয়া লেখাটার পাশের কপি চিহ্ন চাপুন।</li>
+  </ul></section>
+ <section><h2><i>২</i>এখানে বসান</h2>
+  <form id="form">
+   <label for="token">কপি করা কোড (ghp_…)</label><input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+   <p class="tip">কোডটা শুধু এই ঘরেই দেবেন। চ্যাটে বা কাউকে নয়।</p>
+   <label for="p1">History-র নতুন পাসওয়ার্ড</label><input id="p1" type="password" autocomplete="new-password">
+   <label for="p2">পাসওয়ার্ড আবার লিখুন</label><input id="p2" type="password" autocomplete="new-password">
+   <p class="tip">কমপক্ষে ১০ অক্ষর, অক্ষর ও সংখ্যা মিলিয়ে। ফোন নম্বর বা নাম দেবেন না। কোথাও লিখে রাখুন।</p>
+   <div class="note" id="msg" role="alert" hidden></div>
+   <button id="start">চালু করুন</button>
+  </form></section>
 </div>
 <div id="done" hidden>
- <h1>যুক্ত হয়ে গেছে ✓</h1>
- <p>এই ব্রাউজারে এখন থেকেই সব রেকর্ড আপনার Google Drive-এ যাবে।</p>
- <p><b>আর একটা কাজ বাকি:</b> নিচের লিংকটা কপি করে Claude-এর চ্যাটে দিন। তাহলে বাকি সব ব্রাউজারেও শুধু পাসওয়ার্ড দিয়ে ঢোকা যাবে। লিংকটা গোপন নয়, পাসওয়ার্ডটা গোপন।</p>
- <input id="mine" readonly aria-label="Web app URL"><button type="button" id="copyLink">লিংক কপি করুন</button>
- <a class="go light" href="./">আমার সাইটে যান</a>
+ <h1>চালু হয়ে গেছে ✓</h1>
+ <p>এখন থেকে সব রেকর্ড অনলাইনে থাকবে। অন্য যেকোনো ব্রাউজারে সাইট খুলে <b>পাসওয়ার্ড দিয়ে সব রেকর্ড আনুন</b> চেপে এই পাসওয়ার্ডটা দিলেই হবে।</p>
+ <a class="go" href="./">আমার সাইটে যান</a>
 </div>
 </main>
-<script type="text/plain" id="gs">
-// VetRx History backup: keeps your prescriptions in a private Google Sheet in your own Drive.
-// Deploy as: Web app, Execute as "Me", Who has access "Anyone".
-// Nothing can be read or written without the password. Only a hash of it is kept, in Script Properties.
-// Forgot the password? Choose forgotPassword above, press Run, then open your setup link again.
-var SETUP_HASH = 'afcacc636dfed27a134001d262604e409bab310b86c54730160b6600e46eaff2';
-var TAB = 'History';
-var HEAD = ['id', 'rev', 'updated', 'deleted', 'date', 'owner', 'phone', 'village', 'species', 'diagnosis', 'record'];
-var TOKEN_DAYS = 180;
-
-function doGet() {
-  return out_({ ok: true, app: 'vetrx' });
-}
-
-function doPost(e) {
-  try {
-    var q = JSON.parse(e.postData.contents);
-    if (q.action === 'login') return out_(login_(q));
-    if (q.action === 'claim') return out_(claim_(q));
-    if (!tokenOk_(q.token)) return out_({ ok: false, error: 'auth' });
-    if (q.action === 'sync') return out_(sync_(q));
-    return out_({ ok: false, error: 'action' });
-  } catch (err) {
-    console.error(err);
-    return out_({ ok: false, error: 'server' });
-  }
-}
-
-function out_(o) {
-  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
-}
-
-function forgotPassword() {
-  PropertiesService.getScriptProperties().deleteProperty('KEY');
-}
-
-function key_() {
-  return PropertiesService.getScriptProperties().getProperty('KEY');
-}
-
-// The first password is set once, with the one-time setup code.
-function claim_(q) {
-  if (key_()) return { ok: false, error: 'taken' };
-  if (sha_(String(q.code || '')) !== SETUP_HASH || !/^[0-9a-f]{64}$/.test(q.key)) return { ok: false, error: 'setup' };
-  PropertiesService.getScriptProperties().setProperty('KEY', sha_(q.key));
-  return login_(q);
-}
-
-function login_(q) {
-  if (!key_()) return { ok: false, error: 'unset' };
-  var cache = CacheService.getScriptCache();
-  var fails = Number(cache.get('fails') || 0);
-  if (fails >= 10) return { ok: false, error: 'locked' };
-  if (sha_(String(q.key || '')) !== key_()) {
-    cache.put('fails', String(fails + 1), 900);
-    return { ok: false, error: 'password' };
-  }
-  cache.remove('fails');
-  var exp = String(Date.now() + TOKEN_DAYS * 86400000);
-  var lock = LockService.getScriptLock();
-  lock.waitLock(30000);
-  try {
-    return { ok: true, token: exp + '.' + sign_(exp), book: book_().getId(), now: Date.now() };
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-function tokenOk_(t) {
-  if (!key_()) return false;
-  var p = String(t || '').split('.');
-  return p.length === 2 && Number(p[0]) > Date.now() && p[1] === sign_(p[0]);
-}
-
-function sign_(text) {
-  var props = PropertiesService.getScriptProperties();
-  var secret = props.getProperty('SECRET');
-  if (!secret) {
-    secret = Utilities.getUuid() + Utilities.getUuid();
-    props.setProperty('SECRET', secret);
-  }
-  return hex_(Utilities.computeHmacSha256Signature(text, key_() + secret));
-}
-
-function sha_(text) {
-  return hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text));
-}
-
-function hex_(bytes) {
-  return bytes.map(function (b) { return ('0' + ((b + 256) % 256).toString(16)).slice(-2); }).join('');
-}
-
-function book_() {
-  var props = PropertiesService.getScriptProperties();
-  var id = props.getProperty('SHEET_ID');
-  if (id) return SpreadsheetApp.openById(id);
-  var book = SpreadsheetApp.create('VetRx History Backup');
-  var sheet = book.getSheets()[0].setName(TAB);
-  sheet.getRange(1, 1, sheet.getMaxRows(), HEAD.length).setNumberFormat('@');
-  sheet.getRange(1, 1, 1, HEAD.length).setValues([HEAD]);
-  sheet.setFrozenRows(1);
-  props.setProperty('SHEET_ID', book.getId());
-  return book;
-}
-
-function sync_(q) {
-  var lock = LockService.getScriptLock();
-  lock.waitLock(30000);
-  try {
-    var book = book_(), sheet = book.getSheetByName(TAB), bookId = book.getId();
-    if (q.book !== bookId) return { ok: true, book: bookId, now: Date.now() };
-    var last = sheet.getLastRow(), n = HEAD.length;
-    var rows = last > 1 ? sheet.getRange(2, 1, last - 1, n).getValues() : [];
-    var at = Object.create(null), rev = 0, sent = Object.create(null), bad = [], fresh = [];
-    rows.forEach(function (r, i) { at[r[0]] = i; rev = Math.max(rev, Number(r[1]) || 0); });
-
-    (q.changes || []).forEach(function (c) {
-      var text = c.d ? '' : JSON.stringify(c.c);
-      if (!/^[\w-]{1,60}$/.test(c.id) || !(c.u > 0) || (!c.d && (!c.c || text.length > 49000))) { bad.push(c.id); return; }
-      sent[c.id] = c.u;
-      var u = Math.min(c.u, Date.now() + 60000), i = at[c.id];
-      if (i !== undefined && Number(rows[i][2]) >= u) return;
-      var v = c.d ? {} : c.c;
-      var row = [c.id, ++rev, u, c.d ? '1' : '', v.date, v.owner, v.phone, v.village, v.species, v.diagnosis].map(cell_);
-      row.push(text);
-      if (i === undefined) { at[c.id] = rows.length; rows.push(row); fresh.push(row); }
-      else {
-        rows[i] = row;
-        if (i < last - 1) sheet.getRange(i + 2, 1, 1, n).setValues([row]);
-        else fresh[i - (last - 1)] = row;
-      }
-    });
-
-    if (fresh.length) {
-      var short = last + fresh.length - sheet.getMaxRows();
-      if (short > 0) sheet.insertRowsAfter(sheet.getMaxRows(), short + 200);
-      sheet.getRange(last + 1, 1, fresh.length, n).setNumberFormat('@').setValues(fresh);
-    }
-    SpreadsheetApp.flush();
-
-    var since = Number(q.since) || 0, news = [];
-    rows.forEach(function (r) {
-      var u = Number(r[2]);
-      if (!(Number(r[1]) > since) || sent[r[0]] === u) return;
-      if (String(r[3])) { news.push({ id: r[0], u: u, d: 1 }); return; }
-      try { news.push({ id: r[0], u: u, c: JSON.parse(r[10]) }); } catch (err) { console.warn('Unreadable row ' + r[0]); }
-    });
-    return { ok: true, book: bookId, now: Date.now(), rev: rev, changes: news, bad: bad };
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-// A leading = + - @ would make Sheets treat the text as a formula.
-function cell_(v) {
-  var s = v === undefined || v === null ? '' : String(v);
-  return /^[=+\-@']/.test(s) ? "'" + s : s;
-}
-</script>
 <script>
 {
-const $=id=>document.getElementById(id),META='vrx_cloud_v1',setup=location.hash.slice(1)
+const $=id=>document.getElementById(id),META='vrx_sync_v2',OWNER='akramulrony89-ops',API='https://api.github.com',ROUNDS=1000000
 const say=t=>{$('msg').textContent=t;$('msg').hidden=!t}
-$('noCode').hidden=/^[a-z0-9]{16,}$/.test(setup)
-async function copy(text,box,button,ok){
- try{await navigator.clipboard.writeText(text);button.textContent=ok}catch(e){box.hidden=false;box.value=text;box.focus();box.select();button.textContent='নিচের ঘর থেকে সব কপি করুন'}
-}
-$('copy').onclick=()=>copy($('gs').textContent.trim()+'\n',$('code'),$('copy'),'কপি হয়েছে ✓ এবার ২ নম্বরে যান')
-$('copyLink').onclick=()=>copy($('mine').value,$('mine'),$('copyLink'),'কপি হয়েছে ✓ এবার চ্যাটে পেস্ট করুন')
-const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')
-/* same key as the main page makes; the password itself is never sent */
-async function passKey(p){
- const enc=new TextEncoder(),k=await crypto.subtle.importKey('raw',enc.encode(p.normalize('NFC')),'PBKDF2',false,['deriveBits'])
- return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('vetrx-cloud-v1'),iterations:200000},k,256))
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),rand=n=>crypto.getRandomValues(new Uint8Array(n))
+async function gh(path,token,method='GET',body){
+ let r;try{r=await fetch(API+path,{method,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},body:body&&JSON.stringify(body)})}catch(e){throw Error('net')}
+ if(!r.ok)throw Error(r.status===401?'token':r.status===404?'scope':r.status===403||r.status===429?'busy':'server')
+ return {j:await r.json(),scopes:r.headers.get('X-OAuth-Scopes')}
 }
 const why={
- net:'লিংকটা সাড়া দেয়নি। তিনটা জিনিস দেখুন: ১) কোডটা পুরো পেস্ট করে Save করা হয়েছে কি না, ২) Who has access-এ Anyone আছে কি না, ৩) Allow দেওয়া হয়েছে কি না।',
- setup:'সেটআপ কোড মেলেনি। চ্যাটে দেওয়া সেটআপ লিংকটা আবার খুলুন।',
- taken:'পাসওয়ার্ড আগেই ঠিক করা আছে। সেই পাসওয়ার্ডটাই দুই ঘরে দিয়ে আবার চাপুন।',
- password:'এই লিংকে আগে থেকে অন্য পাসওয়ার্ড দেওয়া আছে। সেটা দিন।',
- locked:'অনেকবার ভুল হয়েছে। ১৫ মিনিট পর চেষ্টা করুন।'}
-async function ask(link,body){
- let j;try{const r=await fetch(link,{method:'POST',body:JSON.stringify(body),credentials:'omit'});j=await r.json()}catch(e){throw Error('net')}
- if(!j.ok)throw Error(j.error||'server');return j
+ net:'ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',busy:'GitHub একটু ব্যস্ত। কয়েক মিনিট পর আবার চাপুন।',
+ token:'কোডটা কাজ করছে না। পুরোটা কপি হয়েছে কি না দেখুন, না হলে ১ নম্বর থেকে নতুন কোড নিন।',
+ scope:'কোডটায় দরকারি অনুমতি নেই। ১ নম্বরের বাটন চেপে নতুন কোড নিন, কিছু না বদলে।',
+ owner:'কোডটা অন্য GitHub অ্যাকাউন্টের। '+OWNER+' অ্যাকাউন্ট থেকে কোড নিন।'}
+async function lock(password,o){
+ const enc=new TextEncoder(),salt=rand(16),iv=rand(12),base=await crypto.subtle.importKey('raw',enc.encode(password.normalize('NFC')),'PBKDF2',false,['deriveKey'])
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:ROUNDS},base,{name:'AES-GCM',length:256},false,['encrypt'])
+ return JSON.stringify({v:1,n:ROUNDS,salt:b64(salt),iv:b64(iv),d:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(o))))})
 }
 $('form').onsubmit=async e=>{
  e.preventDefault();say('')
- const link=(($('link').value.trim().match(/^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec/))||[''])[0],p=$('p1').value
- if(!link)return say('Web app URL ঠিক নেই। https://script.google.com দিয়ে শুরু আর /exec দিয়ে শেষ হওয়া লিংকটা দিন।')
- if(p.length<10)return say('পাসওয়ার্ড কমপক্ষে ১০ অক্ষরের দিন।')
+ const token=$('token').value.trim(),p=$('p1').value
+ if(!/^(ghp|github_pat)_\w{20,}$/.test(token))return say('ghp_ দিয়ে শুরু হওয়া পুরো কোডটা পেস্ট করুন।')
+ if(p.length<10||!/\d|[০-৯]/.test(p)||!/\p{L}/u.test(p))return say('পাসওয়ার্ড কমপক্ষে ১০ অক্ষরের দিন, অক্ষর ও সংখ্যা মিলিয়ে।')
  if(p!==$('p2').value)return say('দুই ঘরের পাসওয়ার্ড এক নয়।')
  const b=$('start');b.disabled=true;b.textContent='অপেক্ষা করুন…'
  try{
-  const key=await passKey(p);let r,first=true
-  try{r=await ask(link,{action:'claim',code:setup,key})}
-  catch(x){if(x.message!=='taken')throw x;first=false;r=await ask(link,{action:'login',key})}
+  const me=await gh('/user',token)
+  if(me.j.login!==OWNER)throw Error('owner')
+  if(me.scopes!==null&&!/\bgist\b/.test(me.scopes))throw Error('scope')
+  const mine=(await gh('/gists?per_page=100',token)).j,find=(f,pub)=>mine.find(g=>g.files[f]&&g.public===pub)
+  const make=async(description,name,content,pub)=>(await gh('/gists',token,'POST',{description,public:pub,files:{[name]:{content}}})).j
+  /* the records, and the key that opens them, live in two separate unlisted places */
+  let data=find('vetrx-data.txt',false),lockbox=find('vetrx-key.txt',false),key,fresh=false
+  if(data&&lockbox)key=(await gh('/gists/'+lockbox.id,token)).j.files['vetrx-key.txt'].content.trim()
+  else{
+   key=b64(rand(32));fresh=true
+   lockbox=await make('VetRx key - do not delete or share','vetrx-key.txt',key,false)
+   data=await make('VetRx records (locked) - do not delete','vetrx-data.txt','VetRx records. Do not delete.',false)
+  }
+  const way={token,gist:data.id,key},box=await lock(p,way),old=find('vetrx-login.json',true)
+  if(old)await gh('/gists/'+old.id,token,'PATCH',{files:{'vetrx-login.json':{content:box}}})
+  else await make('VetRx login (locked)','vetrx-login.json',box,true)
   let m=null;try{m=JSON.parse(localStorage.getItem(META))}catch(x){}
-  if(!m||m.v!==1||!m.recs)m={v:1,recs:{}}
-  Object.assign(m,{link,token:r.token,book:'',cursor:0,last:0,skew:r.now-Date.now()});if(first)m.seed=1
+  if(!m||m.v!==2||!m.recs)m={v:2,last:0,seen:{},recs:{}}
+  if(m.gist!==data.id){m.seen={};Object.values(m.recs).forEach(r=>{r.x=1;r.f=''})}
+  Object.assign(m,way,{etag:''});m.dev=m.dev||b64(rand(6)).replace(/[^\w]/g,'0');if(fresh)m.seed=1
   localStorage.setItem(META,JSON.stringify(m))
-  $('p1').value=$('p2').value='';$('mine').value=link;$('work').hidden=true;$('done').hidden=false;scrollTo(0,0)
- }catch(x){say(why[x.message]||'Google-এর দিকে সমস্যা। একটু পর আবার চেষ্টা করুন।')}
+  $('token').value=$('p1').value=$('p2').value='';$('work').hidden=true;$('done').hidden=false;scrollTo(0,0)
+ }catch(x){say(why[x.message]||'GitHub-এর দিকে সমস্যা। একটু পর আবার চেষ্টা করুন।')}
  b.disabled=false;b.textContent='চালু করুন'
 }
 }

@@ -506,7 +506,7 @@ dialog::backdrop,.shade{background:#092c2a77;backdrop-filter:blur(4px)}
 .cloudRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#cloudLogin{display:flex;gap:8px;margin-top:12px}#cloudLogin input{flex:1}#cloudLogin .btn{width:auto;flex:none}
 #cloudCard [hidden],#cloudHome[hidden]{display:none}#cloudCard .btn[disabled]{opacity:.6}
 #cloudMsg{background:#fff4dd;color:#6a4700;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
-#cloudHome{margin:0 0 16px}
+#cloudHome{margin:0 0 16px}#cloudSetup{display:inline-block;margin-top:12px;color:#07604d;font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
@@ -634,6 +634,7 @@ dialog::backdrop,.shade{background:#092c2a77;backdrop-filter:blur(4px)}
     <div class="cloudTop"><span class="cloudDot" aria-hidden="true"></span><span id="cloudState" role="status"></span></div>
     <form id="cloudLogin" hidden><input id="cloudPass" type="password" autocomplete="current-password" aria-label="পাসওয়ার্ড" placeholder="পাসওয়ার্ড"><button class="btn" id="cloudGo">দেখুন</button></form>
     <div id="cloudMsg" role="alert" hidden></div>
+    <a id="cloudSetup" href="setup.html" hidden>প্রথমবার চালু করুন →</a>
     <div class="cloudRow"><button type="button" class="btn sm" id="cloudNow" hidden>এখনই মেলান</button><button type="button" class="btn sm light" id="fileOut">⬇ ব্যাকআপ ফাইল</button><button type="button" class="btn sm light" id="fileIn">⬆ ফাইল থেকে আনুন</button><button type="button" class="btn sm light" id="cloudLeave" hidden>লগআউট</button><input type="file" id="filePick" accept=".json,application/json" hidden></div>
   </div>
   <div class="card">
@@ -4165,29 +4166,31 @@ window.showPadStyles=on=>{by('styleRow').hidden=!on;if(on){apply(preferred);by('
 sync()
 })()
 </script><script>
-/* ---------- Google Drive history: same records in every browser ---------- */
+/* ---------- Online history: same records in every browser ---------- */
 ;(()=>{
-const META='vrx_cloud_v1',ROUNDS=30,BATCH=150
+const META='vrx_sync_v2',OWNER='akramulrony89-ops',API='https://api.github.com',PER_FILE=150
 const $=id=>document.getElementById(id)
 const write=save
-let known=new Set(cases.map(c=>c.id)),siteLink='',problem='',running=null,again=false,timer=0,wait=0
+let known=new Set(cases.map(c=>c.id)),problem='',running=null,again=false,timer=0,wait=0,ready=null
+try{localStorage.removeItem('vrx_cloud_v1')}catch(e){}
 
 /* --- which records changed here since the last sync --- */
-const blank=()=>({v:1,link:'',token:'',book:'',cursor:0,last:0,skew:0,recs:{}})
-function meta(){const m=load(META,null);return m&&m.v===1&&m.recs?m:blank()}
+/* recs: id -> {u:time, h:hash, f:file with the newest copy, x:not sent yet, d:deleted} */
+const blank=()=>({v:2,token:'',gist:'',key:'',dev:'',etag:'',last:0,seen:{},recs:{}})
+function meta(){const m=load(META,null);return m&&m.v===2&&m.recs?m:blank()}
 const put=m=>write(META,m)
-const now=m=>Date.now()+(m.skew||0)
-function hash(c){let a=0xdeadbeef,b=0x41c6ce57;const s=JSON.stringify(c);for(let i=0;i<s.length;i++){const k=s.charCodeAt(i);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}return (a>>>0).toString(36)+(b>>>0).toString(36)}
+function mark(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const k=s.charCodeAt(i);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}return (a>>>0).toString(36)+(b>>>0).toString(36)}
+const hash=c=>mark(JSON.stringify(c))
 /* another tab may have saved records this tab has never seen */
 function absorb(){load(LS,[]).forEach(c=>{if(!known.has(c.id)&&!findCase(c.id)){cases.push(c);known.add(c.id)}})}
 function track(stamp){
  const m=meta(),ids=new Set()
  cases.forEach(c=>{
   ids.add(c.id);const h=hash(c),r=m.recs[c.id]
-  if(!r)m.recs[c.id]={u:stamp||now(m),h,x:1}
-  else if(r.d||r.h!==h)m.recs[c.id]={u:Math.max(now(m),r.u+1),h,x:1}
+  if(!r)m.recs[c.id]={u:stamp||Date.now(),h,f:'',x:1}
+  else if(r.d||r.h!==h)m.recs[c.id]={u:Math.max(Date.now(),r.u+1),h,f:r.f,x:1}
  })
- known.forEach(id=>{const r=m.recs[id];if(!ids.has(id)&&r&&!r.d)m.recs[id]={u:Math.max(now(m),r.u+1),d:1,x:1}})
+ known.forEach(id=>{const r=m.recs[id];if(!ids.has(id)&&r&&!r.d)m.recs[id]={u:Math.max(Date.now(),r.u+1),f:r.f,d:1,x:1}})
  known=ids;put(m)
 }
 save=function(k,v){
@@ -4199,7 +4202,7 @@ addEventListener('storage',e=>{
  if(e.key===LS||e.key===META)paint()
 })
 
-/* --- records from a file or from Drive are checked before use --- */
+/* --- records from a file or from online are checked before use --- */
 const DAY=/^\d{4}-\d{2}-\d{2}$/,TEXT=['owner','phone','village','species','breed','age','sex','weight','tag','complaints','findings','diagnosis','advice']
 function clean(c){
  if(!c||typeof c!=='object'||!/^[\w-]{1,60}$/.test(c.id))return null
@@ -4212,28 +4215,53 @@ function clean(c){
  return o
 }
 
-/* --- talking to the script in the owner's Google account --- */
-const LINK=/^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec/
-const parseLink=s=>(String(s||'').trim().match(LINK)||[''])[0]
-async function call(link,body){
- const stop=new AbortController(),t=setTimeout(()=>stop.abort(),45000)
- let j
- try{const r=await fetch(link,{method:'POST',body:JSON.stringify(body),credentials:'omit',signal:stop.signal});j=await r.json()}
- catch(e){throw Error('net')}finally{clearTimeout(t)}
- if(!j.ok)throw Error(j.error||'server')
- return j
+/* --- packing: records are compressed and encrypted before they leave this browser --- */
+const b64=u=>{let s='';u=new Uint8Array(u);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)}
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+const through=(u,t)=>new Response(new Blob([u]).stream().pipeThrough(t)).arrayBuffer()
+const aes=k=>crypto.subtle.importKey('raw',un64(k),'AES-GCM',false,['encrypt','decrypt'])
+async function pack(k,o){
+ let u=new TextEncoder().encode(JSON.stringify(o)),z=0
+ if(window.CompressionStream){u=await through(u,new CompressionStream('gzip'));z=1}
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ return JSON.stringify({v:1,z,iv:b64(iv),d:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aes(k),u))})
 }
-const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')
-/* the password itself never leaves this browser */
-async function passKey(p){
- const enc=new TextEncoder(),k=await crypto.subtle.importKey('raw',enc.encode(p.normalize('NFC')),'PBKDF2',false,['deriveBits'])
- return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('vetrx-cloud-v1'),iterations:200000},k,256))
+async function unpack(k,text){
+ const p=JSON.parse(text);let u=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(p.iv)},await aes(k),un64(p.d))
+ if(p.z)u=await through(u,new DecompressionStream('gzip'))
+ return JSON.parse(new TextDecoder().decode(u))
 }
-function newBook(m,id){m.book=id;m.cursor=0;Object.values(m.recs).forEach(r=>r.x=1)}
-async function enter(link,password){
- const r=await call(link,{action:'login',key:await passKey(password)}),m=meta()
- m.link=link;m.token=r.token;m.skew=r.now-Date.now()
- if(m.book!==r.book)newBook(m,r.book)
+
+/* --- talking to GitHub --- */
+async function gh(path,{token,method='GET',body,etag}={}){
+ const stop=new AbortController(),t=setTimeout(()=>stop.abort(),45000),headers={Accept:'application/vnd.github+json'}
+ if(token)headers.Authorization='Bearer '+token
+ if(etag)headers['If-None-Match']=etag
+ if(body)headers['Content-Type']='application/json'
+ try{
+  let r;try{r=await fetch(path.startsWith('https:')?path:API+path,{method,headers:path.startsWith('https:')?{}:headers,body:body&&JSON.stringify(body),cache:'no-store',signal:stop.signal})}catch(e){throw Error('net')}
+  if(r.status===304)return null
+  if(r.status===401)throw Error('auth')
+  if(r.status===403||r.status===429)throw Error('busy')
+  if(r.status===404)throw Error('gone')
+  if(!r.ok)throw Error('server')
+  let j;try{j=await r.json()}catch(e){throw Error('net')}
+  return {j,etag:r.headers.get('ETag')||''}
+ }finally{clearTimeout(t)}
+}
+/* The password opens a small locked file in the owner's account; that file holds the way in. */
+async function lookup(){
+ const g=(await gh('/users/'+OWNER+'/gists?per_page=100')).j.find(g=>g.files['vetrx-login.json']&&g.owner?.login===OWNER)
+ ready=!!g;paint();return g
+}
+async function enter(password){
+ const g=await lookup();if(!g)throw Error('unset')
+ const p=(await gh(g.files['vetrx-login.json'].raw_url)).j,enc=new TextEncoder()
+ const base=await crypto.subtle.importKey('raw',enc.encode(password.normalize('NFC')),'PBKDF2',false,['deriveKey'])
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un64(p.salt),iterations:p.n},base,{name:'AES-GCM',length:256},false,['decrypt'])
+ let way;try{way=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(p.iv)},key,un64(p.d))))}catch(e){throw Error('password')}
+ const m=meta();if(m.gist!==way.gist){m.seen={};Object.values(m.recs).forEach(r=>{r.x=1;r.f=''})}
+ Object.assign(m,way,{etag:''});m.dev=m.dev||b64(crypto.getRandomValues(new Uint8Array(6))).replace(/[^\w]/g,'0')
  put(m);problem='';await sync()
 }
 /* the ten winter examples go in once, when the store is first set up */
@@ -4241,41 +4269,67 @@ async function samples(){
  try{const r=await fetch('winter-samples.json');if(r.ok)add((await r.json()).records)}catch(e){}
 }
 
-async function round(){
- absorb()
- let m=meta();if(!m.token)return false
- const out=pending(m).slice(0,BATCH).map(id=>{const r=m.recs[id];return r.d?{id,u:r.u,d:1}:{id,u:r.u,c:findCase(id)}})
- const res=await call(m.link,{action:'sync',token:m.token,book:m.book,since:m.cursor,changes:out})
- m=meta();if(!m.token)return false
- m.skew=res.now-Date.now()
- if(res.book!==m.book){newBook(m,res.book);put(m);return true}
- absorb()
- out.forEach(o=>{const r=m.recs[o.id];if(r&&r.u===o.u){delete r.x;if(res.bad.includes(o.id))r.b=1}})
- let touched=false
- res.changes.forEach(r=>{
-  const mine=m.recs[r.id],i=cases.findIndex(c=>c.id===r.id)
-  if(mine&&mine.x&&mine.u>r.u)return
-  if(r.d){if(i>=0)cases.splice(i,1);known.delete(r.id);m.recs[r.id]={u:r.u,d:1};touched=true;return}
-  const c=clean(r.c);if(!c||c.id!==r.id)return
-  if(i>=0)cases[i]=c;else cases.push(c)
-  known.add(c.id);m.recs[c.id]={u:r.u,h:hash(c)};touched=true
+const pending=m=>Object.keys(m.recs).filter(id=>m.recs[id].x&&(m.recs[id].d||findCase(id)))
+/* Every browser writes only its own files, so two browsers can never overwrite each other. */
+async function take(files){
+ let m=meta();const open=[]
+ for(const [name,f] of Object.entries(files)){
+  if(!/^r-[\w]+-\d+\.json$/.test(name))continue
+  const text=f.truncated?JSON.stringify((await gh(f.raw_url)).j):f.content,s=mark(text)
+  open.push({name,s,recs:m.seen[name]===s?null:await unpack(m.key,text)})
+ }
+ absorb();m=meta();let touched=false
+ open.forEach(({name,s,recs})=>{
+  if(!recs)return
+  Object.entries(recs).forEach(([id,v])=>{
+   const mine=m.recs[id];if(mine&&mine.u>=v.u)return
+   const i=cases.findIndex(c=>c.id===id)
+   if(v.d){if(i>=0)cases.splice(i,1);known.delete(id);m.recs[id]={u:v.u,f:name,d:1};touched=true;return}
+   const c=clean(v.c);if(!c||c.id!==id)return
+   if(i>=0)cases[i]=c;else cases.push(c)
+   known.add(id);m.recs[id]={u:v.u,h:hash(c),f:name};touched=true
+  })
+  /* anything this file should hold but does not goes up again */
+  Object.entries(m.recs).forEach(([id,r])=>{if(r.f===name&&!r.x&&!(recs[id]?.u>=r.u))r.x=1})
+  m.seen[name]=s
  })
- m.cursor=res.rev;m.last=Date.now()
+ /* a file that vanished online: send its records again */
+ const there=new Set(open.map(o=>o.name))
+ Object.keys(m.seen).forEach(n=>{if(!there.has(n))delete m.seen[n]})
+ Object.values(m.recs).forEach(r=>{if(!r.x&&!there.has(r.f)){r.x=1;r.f=''}})
  if(touched)write(LS,cases)
  put(m);if(touched)refresh()
- return out.length>0&&pending(m).length>0
 }
-const pending=m=>Object.keys(m.recs).filter(id=>m.recs[id].x&&(m.recs[id].d||findCase(id)))
+async function send(){
+ absorb();const m=meta(),ids=pending(m);if(!ids.length)return
+ const mineName=n=>n.startsWith('r-'+m.dev+'-'),count={};let last=1
+ Object.values(m.recs).forEach(r=>{if(mineName(r.f||'')){count[r.f]=(count[r.f]||0)+1;last=Math.max(last,+r.f.split('-')[2].split('.')[0])}})
+ const name=()=>'r-'+m.dev+'-'+last+'.json',touch=new Set(),sent={}
+ ids.forEach(id=>{const r=m.recs[id];if(!mineName(r.f||'')){while((count[name()]||0)>=PER_FILE)last++;r.f=name();count[r.f]=(count[r.f]||0)+1}touch.add(r.f)})
+ put(m)
+ const files={}
+ for(const f of [...touch].slice(0,20)){
+  const o={};Object.entries(m.recs).forEach(([id,r])=>{if(r.f!==f)return;const c=findCase(id);if(r.d)o[id]={u:r.u,d:1};else if(c)o[id]={u:r.u,c};else return;sent[id]=r.u})
+  files[f]={content:await pack(m.key,o)}
+ }
+ const {j}=await gh('/gists/'+m.gist,{token:m.token,method:'PATCH',body:{files}})
+ const n=meta();Object.entries(sent).forEach(([id,u])=>{const r=n.recs[id];if(r&&r.u===u)delete r.x})
+ Object.entries(files).forEach(([f,v])=>n.seen[f]=mark(v.content));n.etag='';put(n)
+ await take(j.files)
+}
+async function round(){
+ let m=meta();if(!m.token)return
+ const got=await gh('/gists/'+m.gist,{token:m.token,etag:m.etag})
+ if(got){if(got.j.truncated)throw Error('full');await take(got.j.files);m=meta();m.etag=got.etag;put(m)}
+ for(let i=0;i<10&&pending(meta()).length;i++)await send()
+ m=meta();if(m.token){m.last=Date.now();put(m)}
+}
 function sync(){
  if(running){again=true;return running}
  clearTimeout(timer)
  running=(async()=>{
-  try{let n=0;paint();while(await round())if(++n>=ROUNDS){again=true;break}problem='';wait=0}
-  catch(e){
-   problem=e.message
-   if(problem==='auth'){const m=meta();m.token='';put(m)}
-   else{wait=Math.min(600000,(wait||15000)*2);again=false}
-  }finally{running=null}
+  try{paint();await (navigator.locks?navigator.locks.request('vrx-sync',round):round());problem='';wait=0}
+  catch(e){problem=e.message;if(problem==='auth'){const m=meta();m.token='';m.etag='';put(m)}wait=Math.min(600000,(wait||15000)*2);again=false}finally{running=null}
   paint()
   if(again){again=false;soon(300)}else if(wait)soon(wait)
  })()
@@ -4284,49 +4338,51 @@ function sync(){
 function soon(ms){if(!meta().token)return;clearTimeout(timer);timer=setTimeout(sync,ms)}
 addEventListener('online',()=>soon(500))
 document.addEventListener('visibilitychange',()=>{const m=meta();if(!document.hidden&&m.token&&Date.now()-m.last>30000)soon(300)})
-setInterval(()=>{if(!document.hidden)soon(0)},300000)
+setInterval(()=>{if(!document.hidden)soon(0)},120000)
 
 /* --- what the user sees --- */
 function refresh(){renderQueue();renderHistory();renderRegister();renderFollow();updateBadges()}
 const errors={
- net:'Google Drive-এর সাথে সংযোগ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।',
- password:'পাসওয়ার্ড মেলেনি।',locked:'অনেকবার ভুল হয়েছে। ১৫ মিনিট পর চেষ্টা করুন।',
- auth:'আবার পাসওয়ার্ড দিন।',unset:'পাসওয়ার্ড এখনো ঠিক করা হয়নি। সেটআপ লিংকটি খুলুন।',
- server:'Google-এর দিকে সমস্যা। একটু পর আবার চেষ্টা করুন।'}
+ net:'সংযোগ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।',password:'পাসওয়ার্ড মেলেনি।',
+ unset:'এটা এখনো চালু করা হয়নি। নিচের লেখাটা চাপুন।',
+ busy:'GitHub একটু ব্যস্ত। কিছুক্ষণ পর আবার চেষ্টা করুন।',
+ auth:'আবার পাসওয়ার্ড দিন। তাতেও না হলে নিচের লেখাটা চেপে নতুন অনুমতি দিন। রেকর্ড ঠিক থাকবে।',
+ gone:'অনলাইনের জায়গাটা পাওয়া যাচ্ছে না। নিচের লেখাটা চেপে আবার চালু করুন।',
+ full:'অনলাইনে ফাইল বেশি হয়ে গেছে। Claude-কে জানান।',server:'GitHub-এর দিকে সমস্যা। একটু পর আবার চেষ্টা করুন।'}
 const say=e=>errors[e]||errors.server
-const link=()=>siteLink||meta().link
 function paint(){
- const m=meta(),left=pending(m).length,big=Object.values(m.recs).filter(r=>r.b).length,on=!!m.token,can=!!link()
+ const m=meta(),left=pending(m).length,on=!!m.token
  const time=m.last?new Date(m.last).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'}):''
  let t,s='ok'
- if(!on){t=can?'সব রেকর্ড দেখতে পাসওয়ার্ড দিন':'রেকর্ড এখন শুধু এই ব্রাউজারে আছে।';s='off'}
+ if(!on){t=problem==='auth'?say('auth'):ready===false?'রেকর্ড এখন শুধু এই ব্রাউজারে আছে':'সব ব্রাউজারের রেকর্ড দেখতে পাসওয়ার্ড দিন';s='off'}
  else if(problem){t=(problem==='net'?'এখন সংযোগ নেই।':say(problem))+(left?' '+bnNum(left)+'টি রেকর্ড এই ব্রাউজারে জমা আছে, সংযোগ এলে নিজে থেকেই যাবে।':'');s='off'}
- else if(left||!m.last)t=running?'Google Drive-এ সেভ হচ্ছে…':bnNum(left)+'টি রেকর্ড পাঠানো বাকি…'
- else t='সব রেকর্ড Google Drive-এ সেভ আছে • '+time
- if(on&&big){t+=' ⚠ '+bnNum(big)+'টি রেকর্ড বেশি বড়, Drive-এ যায়নি।';s='off'}
+ else if(left||!m.last)t=running?'অনলাইনে সেভ হচ্ছে…':bnNum(left)+'টি রেকর্ড পাঠানো বাকি…'
+ else t='সব রেকর্ড অনলাইনে সেভ আছে • '+time
  $('cloudState').textContent=t;$('cloudCard').dataset.state=s
- $('cloudLogin').hidden=on||!can;$('cloudHome').hidden=on||!can
+ $('cloudLogin').hidden=on||ready===false;$('cloudHome').hidden=on;$('cloudSetup').hidden=on&&problem!=='gone'
+ $('cloudHome').textContent=ready===false?'☁️ সব ব্রাউজারে History চালু করুন':'☁️ পাসওয়ার্ড দিয়ে সব রেকর্ড আনুন'
+ $('cloudSetup').textContent=ready?'পাসওয়ার্ড ভুলে গেছেন?':'প্রথমবার চালু করুন →'
  $('cloudNow').hidden=$('cloudLeave').hidden=!on
- $('saveNote').textContent=on?'Records are saved in your Google Drive.':'Records are saved in this browser on this device.'
+ $('saveNote').textContent=on?'Records are saved online and open in every browser.':'Records are saved in this browser on this device.'
 }
 const msg=t=>{$('cloudMsg').textContent=t||'';$('cloudMsg').hidden=!t}
 async function busy(button,work){
  const label=button.textContent;button.disabled=true;button.textContent='অপেক্ষা করুন…';msg('')
  try{await work()}catch(e){msg(errors[e.message]||'এই ব্রাউজারে কাজ করছে না: '+e.message)}finally{button.disabled=false;button.textContent=label;paint()}
 }
-$('cloudHome').onclick=()=>{go('history');$('cloudPass').focus()}
+$('cloudHome').onclick=()=>{if(ready===false){location.href='setup.html';return}go('history');$('cloudPass').focus()}
 $('cloudLogin').onsubmit=e=>{e.preventDefault();busy($('cloudGo'),async()=>{
  const p=$('cloudPass').value;if(!p){msg('পাসওয়ার্ড দিন।');return}
- await enter(link(),p);$('cloudPass').value=''
+ await enter(p);$('cloudPass').value=''
  if(problem)msg(say(problem));else toast(bnNum(cases.length)+'টি রেকর্ড এসেছে')
 })}
 $('cloudNow').onclick=()=>busy($('cloudNow'),async()=>{await sync();if(problem)msg(say(problem))})
 $('cloudLeave').onclick=()=>busy($('cloudLeave'),async()=>{
  await sync()
- if(problem||pending(meta()).length){msg('সব রেকর্ড এখনো Drive-এ যায়নি, তাই লগআউট করলাম না। সংযোগ দেখে আবার চেষ্টা করুন।');return}
- if(!confirm('এই ব্রাউজার থেকে সব রেকর্ড ও অসমাপ্ত প্রেসক্রিপশন সরে যাবে। Google Drive-এ সব থাকবে। লগআউট করবেন?'))return
+ if(problem||pending(meta()).length){msg('সব রেকর্ড এখনো অনলাইনে যায়নি, তাই লগআউট করলাম না। সংযোগ দেখে আবার চেষ্টা করুন।');return}
+ if(!confirm('এই ব্রাউজার থেকে সব রেকর্ড ও অসমাপ্ত প্রেসক্রিপশন সরে যাবে। অনলাইনে সব থাকবে। লগআউট করবেন?'))return
  cases=[];known=new Set();write(LS,cases);draft=blankDraft();saveDraft();fillForm()
- const m=blank();m.link=meta().link;put(m);refresh();toast('লগআউট হয়েছে')
+ put(blank());refresh();ready=true;toast('লগআউট হয়েছে')
 })
 
 /* --- backup file --- */
@@ -4362,9 +4418,8 @@ $('filePick').onchange=async()=>{
  toast(bnNum(added)+'টি রেকর্ড যোগ হয়েছে'+(same?', '+bnNum(same)+'টি আগেই ছিল':''))
 }
 
-/* --- start: cloud.txt beside this page holds the address of the script, never the password --- */
+/* --- start --- */
 track(1);paint()
-{const m=meta();if(m.seed){delete m.seed;put(m);samples().then(()=>soon(0))}else soon(300)}
-if(location.protocol.startsWith('http'))fetch('cloud.txt?t='+Date.now()).then(r=>r.ok?r.text():'').then(t=>{siteLink=parseLink(t);paint()}).catch(()=>{})
+{const m=meta();if(m.seed){delete m.seed;put(m);samples().then(()=>soon(0))}else if(m.token)soon(300);else lookup().catch(()=>{})}
 })()
 </script></body></html>
