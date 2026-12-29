@@ -521,7 +521,7 @@ dialog::backdrop,.shade{background:#092c2a77;backdrop-filter:blur(4px)}
 <button class="btn add"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg> Book visit</button></form>
 <div class="card visits"><h3><i><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg></i><span id="dayTitle">Today’s visits</span><span id="total"></span></h3>
 <div class="filters"><button class="chosen">All</button><button>Waiting</button><button>Completed</button></div>
-<div id="qList"></div></div></div><div class="note">Records are saved in this browser on this device.</div></section>
+<div id="qList"></div></div></div><div class="note">Records are saved in this browser on this device. <a href="https://claude.ai/artifact/6AhaXy1p74uSWgQkQa4yWs" target="_blank" rel="noopener" style="color:#076b56;font-weight:700">অনলাইন অ্যাপ খুলুন ↗</a></div></section>
 <section class="page" id="page-rx">
   <div class="card">
     <h3>Prescription</h3>
@@ -622,6 +622,11 @@ dialog::backdrop,.shade{background:#092c2a77;backdrop-filter:blur(4px)}
 </section>
 
 <section class="page" id="page-history">
+  <div class="card">
+    <b>অনলাইন History</b>
+    <div class="small" style="margin:4px 0 12px;font-size:13px;line-height:1.5">এই সাইটের রেকর্ড শুধু এই ব্রাউজারে থাকে। সব ফোন ও কম্পিউটারে একই History পেতে অনলাইন অ্যাপটি ব্যবহার করুন। এখানকার পুরনো রেকর্ড নিতে ব্যাকআপ ফাইল নামিয়ে অনলাইন অ্যাপের History থেকে “ফাইল থেকে আনুন” চাপুন।</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm" style="text-decoration:none;color:#fff" href="https://claude.ai/artifact/6AhaXy1p74uSWgQkQa4yWs" target="_blank" rel="noopener">অনলাইন অ্যাপ খুলুন ↗</a><button type="button" class="btn sm light" onclick="downloadBackup()">⬇ ব্যাকআপ ফাইল</button></div>
+  </div>
   <div class="card">
     <input id="hQ" placeholder="Search owner, phone, village, species, tag, diagnosis…" oninput="histQ=this.value;renderHistory()">
   </div>
@@ -4150,4 +4155,17 @@ by('keepLook').onclick=()=>remember(active)
 window.showPadStyles=on=>{by('styleRow').hidden=!on;if(on){apply(preferred);by('printOverlay').scrollTop=0}}
 sync()
 })()
+</script><script>
+/* ---------- Backup file: opens in the online app ---------- */
+function downloadBackup(){
+  if(!cases.length){toast('এই ব্রাউজারে কোনো রেকর্ড নেই');return}
+  var name='VetRx_backup_'+todayStr()+'.json',text=JSON.stringify({app:'vetrx',v:1,records:cases},null,1);
+  if(window.AndroidDownload&&AndroidDownload.saveFile){
+    var bin='';new TextEncoder().encode(text).forEach(function(b){bin+=String.fromCharCode(b)});
+    toast(AndroidDownload.saveFile(name,btoa(bin))==='ok'?('Saved '+name+' to Downloads'):'Download failed');return;
+  }
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;
+  document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
+  toast(bnNum(cases.length)+'টি রেকর্ডের ব্যাকআপ নেমেছে');
+}
 </script></body></html>
